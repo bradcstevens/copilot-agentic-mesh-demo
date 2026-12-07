@@ -1,0 +1,71 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": {
+      "$runtime": {
+        "kind": "identity",
+        "name": "connector.logistics.display",
+        "form": "logical",
+        "type": "string"
+      }
+    },
+    "description": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.",
+    "version": "1.0"
+  },
+  "host": {
+    "$runtime": {
+      "kind": "endpoint",
+      "name": "fd_LogisticsAgentCardUrl",
+      "projection": "host",
+      "path": "/.well-known/agent-card.json",
+      "type": "string"
+    }
+  },
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [],
+  "produces": [],
+  "paths": {
+    "/": {
+      "post": {
+        "responses": {
+          "default": {
+            "description": "default",
+            "schema": {}
+          }
+        },
+        "summary": {
+          "$runtime": {
+            "kind": "identity",
+            "name": "connector.logistics.display",
+            "form": "logical",
+            "type": "string"
+          }
+        },
+        "description": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.",
+        "x-ms-agentic-protocol": "a2a-1.0",
+        "x-ms-a2a-card-endpoint": {
+          "$runtime": {
+            "kind": "endpoint",
+            "name": "fd_LogisticsAgentCardUrl",
+            "projection": "url",
+            "path": "/.well-known/agent-card.json",
+            "type": "string"
+          }
+        },
+        "x-ms-a2a-card-json": "{\"capabilities\":{\"streaming\":true},\"defaultInputModes\":[\"text\"],\"defaultOutputModes\":[\"text\"],\"description\":\"Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.\",\"name\":\"Logistics agent\",\"preferredTransport\":\"JSONRPC\",\"protocolVersion\":\"0.3.0\",\"skills\":[{\"description\":\"Look up the next delivery window and truck route, or add cases to it.\",\"id\":\"deliveries\",\"name\":\"Deliveries and add-ons\",\"tags\":[\"deliveries\",\"add-ons\"]}],\"url\":{\"$runtime\":{\"kind\":\"endpoint\",\"name\":\"fd_LogisticsAgentCardUrl\",\"projection\":\"origin\",\"path\":\"/.well-known/agent-card.json\",\"type\":\"string\"}},\"version\":\"0.1.0\"}",
+        "operationId": "InvokeA2A",
+        "tags": [
+          "A2A"
+        ]
+      }
+    }
+  },
+  "parameters": {},
+  "responses": {},
+  "tags": [],
+  "securityDefinitions": {},
+  "security": []
+}

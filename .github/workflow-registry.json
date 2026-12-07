@@ -1,0 +1,32 @@
+{
+  ".github/workflows/azure-login.yml": {
+    "login": "quiet-wrapper"
+  },
+  ".github/workflows/checks.yml": {
+    "repository-checker": "quiet-check",
+    "checker-selftests": "quiet-check",
+    "public-export": "quiet-check",
+    "python-compilation": "quiet-check",
+    "docker-mcp": "quiet-check",
+    "docker-a2a": "quiet-check"
+  },
+  ".github/workflows/deploy-destroy.yml": {
+    "checks": "quiet-check",
+    "deploy": "quiet-wrapper",
+    "cleanup": "quiet-wrapper"
+  },
+  ".github/workflows/front-door-deploy.yml": {
+    "deploy": "quiet-wrapper"
+  },
+  ".github/workflows/front-door-snapshot.yml": {
+    "snapshot": "quiet-wrapper"
+  },
+  ".github/workflows/power-platform-login.yml": {
+    "login": "quiet-wrapper"
+  },
+  ".github/workflows/release-acceptance.yml": {
+    "prepare-evidence": "inert",
+    "presenter-review": "inert",
+    "verify-and-finish": "inert"
+  }
+}

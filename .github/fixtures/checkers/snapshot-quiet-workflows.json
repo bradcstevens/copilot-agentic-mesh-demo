@@ -1,0 +1,73 @@
+[
+  {
+    "name": "snapshot-exact-token-step-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    runs-on: ubuntu-latest\n    environment: copilot-studio\n    permissions:\n      contents: write\n      pull-requests: write\n      actions: write\n      id-token: write\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: python3 scripts/ci-private-command.py snapshot\n      - if: ${{ always() }}\n        run: python3 scripts/ci-private-command.py clear\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "snapshot-token-job-scope-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n    steps:\n      - run: python3 scripts/ci-private-command.py snapshot\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-token-other-operation-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py authenticate\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-token-wrong-secret-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py snapshot\n        env:\n          GITHUB_TOKEN: ${{ secrets.POWER_PLATFORM_APP_ID }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-token-dynamic-secret-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py snapshot\n        env:\n          GITHUB_TOKEN: ${{ secrets['GITHUB_TOKEN'] }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-token-compound-command-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py snapshot; echo PRIVATE\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-future-operation-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py future-snapshot\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "snapshot-new-env-hook-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  snapshot:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py snapshot\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          BASH_ENV: scripts/future-hook.sh\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  }
+]

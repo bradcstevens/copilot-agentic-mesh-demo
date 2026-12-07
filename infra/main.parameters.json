@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {"value": "${AZURE_ENV_NAME}"},
+    "location": {"value": "${AZURE_LOCATION}"},
+    "mcpServerExists": {"value": "${SERVICE_MCP_SERVER_RESOURCE_EXISTS=false}"},
+    "a2aAgentExists": {"value": "${SERVICE_A2A_AGENT_RESOURCE_EXISTS=false}"},
+    "principalId": {"value": "${AZURE_PRINCIPAL_ID}"},
+    "principalType": {"value": "${AZURE_PRINCIPAL_TYPE=User}"},
+    "demoUserPrincipalId": {"value": "${DEMO_USER_PRINCIPAL_ID=}"},
+    "modelCapacity": {"value": "${AZURE_AI_MODEL_CAPACITY=100}"}
+  }
+}

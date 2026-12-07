@@ -1,0 +1,82 @@
+{
+  "catalog": {
+    "NF-10234": "Romaine hearts",
+    "NF-10235": "Green leaf lettuce",
+    "NF-10236": "Vine-ripe tomatoes",
+    "NF-10237": "Roma tomatoes",
+    "NF-10238": "Yellow onions",
+    "NF-10239": "White onions",
+    "NF-10240": "Oven-roasted turkey breast",
+    "NF-10241": "Herb-roasted turkey breast",
+    "NF-10242": "Boneless chicken breast",
+    "NF-10243": "Boneless chicken thigh",
+    "NF-10244": "Ground beef 80/20",
+    "NF-10245": "Ground beef 85/15",
+    "NF-10246": "Sliced cheddar cheese",
+    "NF-10247": "Sliced Monterey Jack cheese",
+    "NF-10248": "Whole milk",
+    "NF-10249": "Two-percent milk",
+    "NF-10250": "Brioche buns",
+    "NF-10251": "Potato buns",
+    "NF-10252": "White sandwich bread",
+    "NF-10253": "Wheat sandwich bread",
+    "NF-10254": "Long-grain rice",
+    "NF-10255": "Parboiled rice",
+    "NF-10256": "Penne pasta",
+    "NF-10257": "Rotini pasta",
+    "NF-10258": "Elbow macaroni"
+  },
+  "deliveries": [
+    {
+      "customer": "Contoso Smokehouse",
+      "day_offset": 2,
+      "time_window": "08:00–12:00 America/Chicago",
+      "truck_route": "HOU-12",
+      "items": [
+        {"sku": "NF-10234", "item": "Romaine hearts", "cases": 6},
+        {"sku": "NF-10244", "item": "Ground beef 80/20", "cases": 8}
+      ],
+      "add_ons": []
+    },
+    {
+      "customer": "Fabrikam Bistro",
+      "day_offset": 1,
+      "time_window": "09:00–13:00 America/Chicago",
+      "truck_route": "HOU-08",
+      "items": [{"sku": "NF-10242", "item": "Boneless chicken breast", "cases": 5}],
+      "add_ons": []
+    },
+    {
+      "customer": "Wingtip Cafe",
+      "day_offset": 1,
+      "time_window": "06:00–10:00 America/Chicago",
+      "truck_route": "HOU-03",
+      "items": [{"sku": "NF-10248", "item": "Whole milk", "cases": 4}],
+      "add_ons": []
+    },
+    {
+      "customer": "Adatum Grill",
+      "day_offset": 3,
+      "time_window": "10:00–14:00 America/Chicago",
+      "truck_route": "HOU-15",
+      "items": [{"sku": "NF-10244", "item": "Ground beef 80/20", "cases": 7}],
+      "add_ons": []
+    },
+    {
+      "customer": "Litware Kitchen",
+      "day_offset": 2,
+      "time_window": "07:00–11:00 America/Chicago",
+      "truck_route": "HOU-05",
+      "items": [{"sku": "NF-10256", "item": "Penne pasta", "cases": 4}],
+      "add_ons": []
+    },
+    {
+      "customer": "Tailspin Diner",
+      "day_offset": 4,
+      "time_window": "08:00–12:00 America/Chicago",
+      "truck_route": "HOU-19",
+      "items": [{"sku": "NF-10250", "item": "Brioche buns", "cases": 5}],
+      "add_ons": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: Release acceptance (inert)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: front-door-release
+  cancel-in-progress: false
+
+jobs:
+  prepare-evidence:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Await verified publication and validated package handoffs
+        run: exit 1
+
+  presenter-review:
+    if: ${{ false }}
+    needs: prepare-evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Await separately approved acceptance environment
+        run: exit 1
+
+  verify-and-finish:
+    if: ${{ false }}
+    needs: presenter-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Await live review verifier and Teams capability
+        run: exit 1

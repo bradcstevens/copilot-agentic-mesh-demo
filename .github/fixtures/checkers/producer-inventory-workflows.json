@@ -1,0 +1,99 @@
+[
+  {
+    "name": "unclassified-workflow-is-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: .ci-python/python -E -s .github/scripts/check-public-command.py repository 2>/dev/null\n"
+    },
+    "workflow_registry": {},
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "unclassified-job-is-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: .ci-python/python -E -s .github/scripts/check-public-command.py repository 2>/dev/null\n  future:\n    runs-on: ubuntu-latest\n    steps:\n      - run: python3.12 -m compileall -q src scripts\n"
+    },
+    "workflow_registry": {
+      ".github/workflows/alternate-checks.yml": {"check": "quiet-check"}
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "missing-registered-workflow-is-rejected",
+    "checker": "repository",
+    "files": {},
+    "workflow_registry": {
+      ".github/workflows/alternate-checks.yml": {"check": "quiet-check"}
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "missing-registered-job-is-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: .ci-python/python -E -s .github/scripts/check-public-command.py repository 2>/dev/null\n"
+    },
+    "workflow_registry": {
+      ".github/workflows/alternate-checks.yml": {
+        "check": "quiet-check",
+        "missing": "quiet-wrapper"
+      }
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "unknown-future-job-kind-is-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: .ci-python/python -E -s .github/scripts/check-public-command.py repository 2>/dev/null\n"
+    },
+    "workflow_registry": {
+      ".github/workflows/alternate-checks.yml": {"check": "future-kind"}
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "alternate-filename-raw-compilation-is-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  compile:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - run: python3.12 -m compileall -q src scripts\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "alternate-filename-quiet-check-is-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - run: .ci-python/python -E -s .github/scripts/check-public-command.py repository 2>/dev/null\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "inert-job-cannot-be-activated",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  review:\n    if: ${{ true }}\n    runs-on: ubuntu-latest\n    permissions: {}\n    steps:\n      - run: exit 1\n"
+    },
+    "workflow_registry": {
+      ".github/workflows/alternate-checks.yml": {"review": "inert"}
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-check-call-cannot-select-an-azure-producer",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/alternate-checks.yml": "permissions: {}\njobs:\n  check:\n    uses: ./.github/workflows/azure-login.yml\n    permissions:\n      contents: read\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  }
+]

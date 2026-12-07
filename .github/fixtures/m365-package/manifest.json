@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "<app-id>",
+  "developer": {
+    "name": "Agentic Mesh",
+    "websiteUrl": "https://github.com/bradcstevens/copilot-agentic-mesh-demo/blob/main/README.md",
+    "privacyUrl": "https://github.com/bradcstevens/copilot-agentic-mesh-demo/blob/main/docs/ci.md#package-privacy-notice",
+    "termsOfUseUrl": "https://github.com/bradcstevens/copilot-agentic-mesh-demo/blob/main/docs/ci.md#package-use-terms"
+  },
+  "name": {
+    "short": "Agentic Mesh",
+    "full": "Agentic Mesh"
+  },
+  "description": {
+    "short": "One conversation. Connected agents. Visibility and control.",
+    "full": "A Microsoft platform demo for multi-agent orchestration, interoperability, and governance. Agentic Mesh demonstrates how a primary agent in Microsoft 365 Copilot can coordinate specialized agents and business tools across Copilot Studio/Power Platform, Microsoft Foundry, and external ecosystems. It combines Microsoft Agent Framework where appropriate with MCP and A2A integration patterns. The evolving demo goes beyond connecting agents to show how organizations can evaluate quality, trace execution, observe behavior, manage identities, and govern their agent ecosystem through Microsoft Foundry and Microsoft Agent 365—with extension paths to agents hosted on AWS, Google Cloud, and other platforms."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#FFFFFF",
+  "bots": [
+    {
+      "botId": "<bot-id>",
+      "scopes": ["personal"],
+      "supportsFiles": false,
+      "isNotificationOnly": false
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": []
+}

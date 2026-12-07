@@ -1,0 +1,162 @@
+[
+  {
+    "name": "deployment-all-five-runtime-settings-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    runs-on: ubuntu-latest\n    environment: copilot-studio-test\n    permissions:\n      contents: read\n    env:\n      POWER_PLATFORM_CONNECTION_BINDINGS: ${{ secrets.POWER_PLATFORM_CONNECTION_BINDINGS }}\n      POWER_PLATFORM_COMPONENT_IDENTITIES: ${{ secrets.POWER_PLATFORM_COMPONENT_IDENTITIES }}\n      ORDER_TOOLS_MCP_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n      LOGISTICS_AGENT_CARD_URL: ${{ secrets.LOGISTICS_AGENT_CARD_URL }}\n      FOUNDRY_PROJECT_ENDPOINT: ${{ secrets.FOUNDRY_PROJECT_ENDPOINT }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n      - run: python3 scripts/ci-private-command.py deployment-pack\n      - if: ${{ always() }}\n        run: python3 scripts/ci-private-command.py clear\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "deployment-unknown-future-setting-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      FUTURE_RUNTIME_SETTING: ${{ secrets.FUTURE_RUNTIME_SETTING }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-secret]"
+  },
+  {
+    "name": "deployment-binding-remap-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      POWER_PLATFORM_CONNECTION_BINDINGS: ${{ secrets.POWER_PLATFORM_COMPONENT_IDENTITIES }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-identity-remap-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      POWER_PLATFORM_COMPONENT_IDENTITIES: ${{ secrets.POWER_PLATFORM_CONNECTION_BINDINGS }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-orders-remap-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ secrets.LOGISTICS_AGENT_CARD_URL }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-logistics-remap-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      LOGISTICS_AGENT_CARD_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-foundry-remap-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      FOUNDRY_PROJECT_ENDPOINT: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-vars-cannot-supply-settings",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ vars.ORDER_TOOLS_MCP_URL }}\n      FOUNDRY_PROJECT_ENDPOINT: ${{ secrets.FOUNDRY_PROJECT_ENDPOINT }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-block-scalar-command-chain-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n    steps:\n      - run: |\n          python3 scripts/ci-private-command.py deployment-check\n          echo PRIVATE\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-folded-command-chain-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n    steps:\n      - run: >-\n          python3 scripts/ci-private-command.py deployment-pack\n          && echo PRIVATE\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-inherited-hook-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv:\n  BASH_ENV: private-hook\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-pack\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "deployment-dynamic-secret-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  package:\n    env:\n      ORDER_TOOLS_MCP_URL: ${{ secrets['ORDER_TOOLS_MCP_URL'] }}\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-pack\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-secret]"
+  },
+  {
+    "name": "manual-sandbox-live-deployment-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\npermissions: {}\nconcurrency:\n  group: front-door-deploy-test\n  cancel-in-progress: false\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: copilot-studio-test\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-deploy\n      - if: always()\n        run: python3 scripts/ci-private-command.py clear\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "live-deployment-push-trigger-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\n  push:\npermissions: {}\njobs:\n  deploy:\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-deploy\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-deployment]"
+  },
+  {
+    "name": "live-deployment-schedule-trigger-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\n  schedule:\n    - cron: '0 0 * * *'\npermissions: {}\njobs:\n  deploy:\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-publish\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-deployment]"
+  },
+  {
+    "name": "live-deployment-unknown-future-trigger-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\n  future_event:\npermissions: {}\njobs:\n  deploy:\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-recover\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-deployment]"
+  },
+  {
+    "name": "live-deployment-demo-target-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\npermissions: {}\nconcurrency:\n  group: front-door-deploy-test\n  cancel-in-progress: false\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: copilot-studio\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-deploy\n      - if: always()\n        run: python3 scripts/ci-private-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-deployment]"
+  },
+  {
+    "name": "live-deployment-recovery-missing-cleanup-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "on:\n  workflow_dispatch:\npermissions: {}\nconcurrency:\n  group: front-door-deploy-test\n  cancel-in-progress: false\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: copilot-studio-test\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n      - run: python3 scripts/ci-private-command.py deployment-recover\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-deployment]"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "name": "quiet-workflow-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv:\n  BASH_ENV: scripts/startup.sh\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n",
+      "scripts/startup.sh": "echo unwrapped-synthetic-output\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      ENV: scripts/startup.sh\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-pythonpath-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - env:\n          PYTHONPATH: scripts\n        run: python3 scripts/ci-private-command.py check\n",
+      "scripts/sitecustomize.py": "print('unwrapped-synthetic-output')\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-pythonstartup-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      PYTHONSTARTUP: scripts/startup.py\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-pythonhome-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv:\n  PYTHONHOME: custom-runtime\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-loader-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - env:\n          LD_PRELOAD: custom-runtime.so\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-node-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      NODE_OPTIONS: --require scripts/startup.js\n    steps:\n      - uses: actions/checkout@<hex-40>\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-arbitrary-env-name",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      SYNTHETIC_FUTURE_RUNTIME_HOOK: scripts/startup\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-flow-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv: {BASH_ENV: scripts/startup.sh}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-expression-env-override",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv: ${{ fromJSON(vars.EXTRA_ENV) }}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-env-variable-source",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      POWER_PLATFORM_TENANT_ID: ${{ vars.POWER_PLATFORM_TENANT_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-env-literal-source",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n      POWER_PLATFORM_TENANT_ID: synthetic-setting\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-secret-backed-env-at-all-scopes",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv:\n  POWER_PLATFORM_TENANT_ID: ${{ secrets.POWER_PLATFORM_TENANT_ID }}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - env:\n          POWER_PLATFORM_ENVIRONMENT_URL: ${{ secrets.POWER_PLATFORM_ENVIRONMENT_URL }}\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "quiet-empty-env-maps",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\nenv: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - env: {}\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "quiet-workflow-defaults-flow",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults: {run: {shell: python}}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-defaults-flow",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    defaults: {run: {working-directory: another-checkout}}\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-default-run-flow",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    defaults:\n      run: {shell: python}\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-defaults-unknown-key",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults:\n  future-execution-setting: synthetic\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-default-run-unknown-key",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    defaults:\n      run:\n        future-execution-setting: synthetic\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-defaults-and-step-overrides-forbidden",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults:\n  run:\n    shell: bash\n    working-directory: .\njobs:\n  login:\n    defaults:\n      run:\n        shell: bash\n        working-directory: ${{ github.workspace }}\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - shell: bash\n        working-directory: .\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-empty-defaults-forbidden",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults: {}\njobs:\n  login:\n    defaults:\n      run: {}\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-checkout-ref-override",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - uses: actions/checkout@<hex-40>\n        with:\n          ref: unreviewed-code\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-checkout-repository-override",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - uses: actions/checkout@<hex-40>\n        with: {repository: example/another-wrapper}\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-rejects-chatty-checkout-with-approved-input",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - uses: actions/checkout@<hex-40>\n        with:\n          persist-credentials: false\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  }
+]

@@ -1,0 +1,35 @@
+name: Azure sign-in
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  login:
+    name: Verify secretless Azure sign-in
+    runs-on: ubuntu-latest
+    environment: ci
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Install Azure Developer CLI
+        run: python3 scripts/ci-azure-command.py install
+      - name: Authenticate Azure tools
+        run: python3 scripts/ci-azure-command.py authenticate
+      - name: Verify Azure sign-in
+        run: python3 scripts/ci-azure-command.py verify
+      - name: Clear private staging and authentication
+        if: ${{ always() }}
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py clear

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Connector>
+  <connectorid>{"$runtime":{"kind":"identity","name":"connector.logistics.guid","form":"guid","type":"string"}}</connectorid>
+  <description>Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.</description>
+  <displayname>{"$runtime":{"kind":"identity","name":"connector.logistics.display","form":"logical","type":"string"}}</displayname>
+  <iconbrandcolor />
+  <name>{"$runtime":{"kind":"identity","name":"connector.logistics","form":"logical","type":"string"}}</name>
+  <connectortype>1</connectortype>
+  <openapidefinition>{"$runtime":{"kind":"derived","name":"connector.logistics","prefix":"/Connector/","suffix":"_openapidefinition.json","type":"string"}}</openapidefinition>
+  <policytemplateinstances>{"$runtime":{"kind":"derived","name":"connector.logistics","prefix":"/Connector/","suffix":"_policytemplateinstances.json","type":"string"}}</policytemplateinstances>
+  <iconblob>{"$runtime":{"kind":"derived","name":"connector.logistics","prefix":"/Connector/","suffix":"_iconblob.Png","type":"string"}}</iconblob>
+</Connector>

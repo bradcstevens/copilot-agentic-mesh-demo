@@ -1,0 +1,12 @@
+{
+  "sensitivityLabels": [],
+  "builderInfo": {
+    "environmentId": "Default-<environment-id>",
+    "copilotStudioAgentId": "<agent-id>",
+    "builderName": "CopilotStudio",
+    "creatorId": "<creator-id>",
+    "owners": [{"entityId": "<owner-id>", "entityType": "User"}],
+    "realm": "PROD",
+    "createdOn": "2026-01-01T00:00:00Z"
+  }
+}

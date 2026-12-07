@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<environmentvariabledefinition schemaname="fd_OrderToolsMcpUrl">
+  <description default="Deployment endpoint supplied at deployment time.">
+    <label description="Deployment endpoint supplied at deployment time." languagecode="1033" />
+  </description>
+  <displayname default="OrderToolsMcpUrl">
+    <label description="OrderToolsMcpUrl" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

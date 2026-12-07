@@ -1,0 +1,4 @@
+docs/wiki export-ignore
+docs/agents export-ignore
+docs/publishing.md export-ignore
+.github/hooks export-ignore

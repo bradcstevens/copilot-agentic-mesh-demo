@@ -1,0 +1,22 @@
+[
+  {
+    "name": "reusable-caller-boundary",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  caller:\n    uses: ./.github/workflows/synthetic.yml\n",
+      "scripts/ci-cleanup.py": null
+    },
+    "exit": 0
+  },
+  {
+    "name": "reusable-deployment-checked-at-definition",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  caller:\n    uses: ./.github/workflows/synthetic.yml\n",
+      ".github/workflows/synthetic.yml": "on: workflow_call\npermissions: {}\njobs:\n  exercise:\n    steps:\n      - run: azd up\n",
+      "scripts/ci-cleanup.py": null
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-cleanup]"
+  }
+]

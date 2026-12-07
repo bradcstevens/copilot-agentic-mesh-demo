@@ -1,0 +1,9 @@
+name: Quiet Azure diagnostic upload
+description: Upload only redacted diagnostics without publishing child output
+inputs:
+  operation:
+    description: Literal approved upload operation
+    required: true
+runs:
+  using: node20
+  main: index.js

@@ -1,0 +1,20 @@
+{
+  "kind": "AgentToAgentTool",
+  "connectionReference": {
+    "$runtime": {
+      "kind": "identity",
+      "name": "reference.fd_Logistics",
+      "form": "logical",
+      "type": "string"
+    }
+  },
+  "connectorId": {
+    "$runtime": {
+      "kind": "identity",
+      "name": "connector.logistics.api",
+      "form": "api",
+      "type": "string"
+    }
+  },
+  "operationId": "InvokeA2A"
+}

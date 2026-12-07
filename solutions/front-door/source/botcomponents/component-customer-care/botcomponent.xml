@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<botcomponent schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.customer-care&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+  <componenttype>9</componenttype>
+  <description>Answers credit policy and credit request eligibility questions about delivered product. Never opens credit requests; use the Order tools for that.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Customer Care agent</name>
+  <parentbotid>
+    <schemaname>{"$runtime":{"kind":"identity","name":"bot","form":"logical","type":"string"}}</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

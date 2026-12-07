@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Connector>
+  <connectorid>{"$runtime":{"kind":"identity","name":"connector.order-tools.guid","form":"guid","type":"string"}}</connectorid>
+  <description>Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent.</description>
+  <displayname>{"$runtime":{"kind":"identity","name":"connector.order-tools.display","form":"logical","type":"string"}}</displayname>
+  <iconbrandcolor />
+  <name>{"$runtime":{"kind":"identity","name":"connector.order-tools","form":"logical","type":"string"}}</name>
+  <connectortype>1</connectortype>
+  <openapidefinition>{"$runtime":{"kind":"derived","name":"connector.order-tools","prefix":"/Connector/","suffix":"_openapidefinition.json","type":"string"}}</openapidefinition>
+  <policytemplateinstances>{"$runtime":{"kind":"derived","name":"connector.order-tools","prefix":"/Connector/","suffix":"_policytemplateinstances.json","type":"string"}}</policytemplateinstances>
+  <iconblob>{"$runtime":{"kind":"derived","name":"connector.order-tools","prefix":"/Connector/","suffix":"_iconblob.Png","type":"string"}}</iconblob>
+</Connector>

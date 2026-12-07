@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<botcomponent schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.supply-chain&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+  <componenttype>9</componenttype>
+  <description>Answers stock, availability and substitute questions for the Houston distribution center from the catalog and Houston stock levels. Includes SKU IDs; use the Logistics agent for delivery dates and add-ons.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Supply Chain agent</name>
+  <parentbotid>
+    <schemaname>{"$runtime":{"kind":"identity","name":"bot","form":"logical","type":"string"}}</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

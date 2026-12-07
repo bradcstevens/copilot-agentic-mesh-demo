@@ -1,0 +1,32 @@
+[
+  {
+    "name": "unrun-teams",
+    "path": ["teams", "prompts"],
+    "value": [],
+    "category": "schema"
+  },
+  {
+    "name": "failed-prompt",
+    "path": ["m365", "prompts", 2, "result"],
+    "value": "fail",
+    "category": "result"
+  },
+  {
+    "name": "future-private-field",
+    "path": ["teams", "future"],
+    "value": "PRIVATE-REVIEW",
+    "category": "schema"
+  },
+  {
+    "name": "card-integer-not-boolean",
+    "path": ["teams", "prompts", 0, "connection_required"],
+    "value": 1,
+    "category": "schema"
+  },
+  {
+    "name": "different-attempt",
+    "path": ["attempt"],
+    "value": 1,
+    "category": "stale"
+  }
+]

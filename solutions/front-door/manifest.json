@@ -1,0 +1,3276 @@
+{
+  "version": 1,
+  "pacVersion": "1.52.1",
+  "files": [
+    {
+      "input": "Assets/botcomponent_connectionreferenceset.xml",
+      "output": "Assets/botcomponent_connectionreferenceset.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "botcomponent_connectionreferenceset",
+        "attributes": {},
+        "text": null,
+        "children": [
+          {
+            "tag": "botcomponent_connectionreference",
+            "attributes": {
+              "botcomponentid.schemaname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "component.customer-care",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "connectionreferenceid.connectionreferencelogicalname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "reference.fd_Foundry",
+                  "form": "logical",
+                  "type": "string"
+                }
+              }
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "iscustomizable",
+                "attributes": {},
+                "text": "1",
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "botcomponent_connectionreference",
+            "attributes": {
+              "botcomponentid.schemaname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "component.supply-chain",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "connectionreferenceid.connectionreferencelogicalname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "reference.fd_Foundry",
+                  "form": "logical",
+                  "type": "string"
+                }
+              }
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "iscustomizable",
+                "attributes": {},
+                "text": "1",
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "botcomponent_connectionreference",
+            "attributes": {
+              "botcomponentid.schemaname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "component.logistics",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "connectionreferenceid.connectionreferencelogicalname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "reference.fd_Logistics",
+                  "form": "logical",
+                  "type": "string"
+                }
+              }
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "iscustomizable",
+                "attributes": {},
+                "text": "1",
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "botcomponent_connectionreference",
+            "attributes": {
+              "botcomponentid.schemaname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "component.order-tools",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "connectionreferenceid.connectionreferencelogicalname": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "reference.fd_OrderTools",
+                  "form": "logical",
+                  "type": "string"
+                }
+              }
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "iscustomizable",
+                "attributes": {},
+                "text": "1",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": "Connectors/{connector.logistics}.xml",
+      "output": "Connectors/connector-logistics.xml",
+      "format": "xml",
+      "namespaces": {
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+      },
+      "schema": {
+        "tag": "Connector",
+        "attributes": {},
+        "text": null,
+        "children": [
+          {
+            "tag": "connectorid",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.logistics.guid",
+                "form": "guid",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.",
+            "children": []
+          },
+          {
+            "tag": "displayname",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.logistics.display",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "iconbrandcolor",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.logistics",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "connectortype",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "openapidefinition",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.logistics",
+                "prefix": "/Connector/",
+                "suffix": "_openapidefinition.json",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "policytemplateinstances",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.logistics",
+                "prefix": "/Connector/",
+                "suffix": "_policytemplateinstances.json",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "iconblob",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.logistics",
+                "prefix": "/Connector/",
+                "suffix": "_iconblob.Png",
+                "type": "string"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "Connectors/{connector.logistics}_iconblob.Png",
+      "output": "Connectors/connector-logistics_iconblob.Png",
+      "format": "asset",
+      "asset": "connector-icon.png"
+    },
+    {
+      "input": "Connectors/{connector.logistics}_openapidefinition.json",
+      "output": "Connectors/connector-logistics_openapidefinition.json",
+      "format": "json",
+      "schema": {
+        "swagger": {
+          "$scalar": {
+            "type": "string",
+            "value": "2.0"
+          }
+        },
+        "info": {
+          "title": {
+            "$slot": {
+              "kind": "identity",
+              "name": "connector.logistics.display",
+              "form": "logical",
+              "type": "string"
+            }
+          },
+          "description": {
+            "$scalar": {
+              "type": "string",
+              "value": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons."
+            }
+          },
+          "version": {
+            "$scalar": {
+              "type": "string",
+              "value": "1.0"
+            }
+          }
+        },
+        "host": {
+          "$slot": {
+            "kind": "endpoint",
+            "name": "fd_LogisticsAgentCardUrl",
+            "projection": "host",
+            "path": "/.well-known/agent-card.json",
+            "type": "string"
+          }
+        },
+        "basePath": {
+          "$scalar": {
+            "type": "string",
+            "value": "/"
+          }
+        },
+        "schemes": [
+          {
+            "$scalar": {
+              "type": "string",
+              "value": "https"
+            }
+          }
+        ],
+        "consumes": [],
+        "produces": [],
+        "paths": {
+          "/": {
+            "post": {
+              "responses": {
+                "default": {
+                  "description": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "default"
+                    }
+                  },
+                  "schema": {}
+                }
+              },
+              "summary": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "connector.logistics.display",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "description": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons."
+                }
+              },
+              "x-ms-agentic-protocol": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "a2a-1.0"
+                }
+              },
+              "x-ms-a2a-card-endpoint": {
+                "$slot": {
+                  "kind": "endpoint",
+                  "name": "fd_LogisticsAgentCardUrl",
+                  "projection": "url",
+                  "path": "/.well-known/agent-card.json",
+                  "type": "string"
+                }
+              },
+              "x-ms-a2a-card-json": {
+                "$json": {
+                  "type": "string",
+                  "schema": {
+                    "capabilities": {
+                      "streaming": {
+                        "$scalar": {
+                          "type": "boolean",
+                          "value": true
+                        }
+                      }
+                    },
+                    "defaultInputModes": [
+                      {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "text"
+                        }
+                      }
+                    ],
+                    "defaultOutputModes": [
+                      {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "text"
+                        }
+                      }
+                    ],
+                    "description": {
+                      "$scalar": {
+                        "type": "string",
+                        "value": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons."
+                      }
+                    },
+                    "name": {
+                      "$scalar": {
+                        "type": "string",
+                        "value": "Logistics agent"
+                      }
+                    },
+                    "preferredTransport": {
+                      "$scalar": {
+                        "type": "string",
+                        "value": "JSONRPC"
+                      }
+                    },
+                    "protocolVersion": {
+                      "$scalar": {
+                        "type": "string",
+                        "value": "0.3.0"
+                      }
+                    },
+                    "skills": [
+                      {
+                        "description": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "Look up the next delivery window and truck route, or add cases to it."
+                          }
+                        },
+                        "id": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "deliveries"
+                          }
+                        },
+                        "name": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "Deliveries and add-ons"
+                          }
+                        },
+                        "tags": [
+                          {
+                            "$scalar": {
+                              "type": "string",
+                              "value": "deliveries"
+                            }
+                          },
+                          {
+                            "$scalar": {
+                              "type": "string",
+                              "value": "add-ons"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "url": {
+                      "$slot": {
+                        "kind": "endpoint",
+                        "name": "fd_LogisticsAgentCardUrl",
+                        "projection": "origin",
+                        "path": "/.well-known/agent-card.json",
+                        "type": "string"
+                      }
+                    },
+                    "version": {
+                      "$scalar": {
+                        "type": "string",
+                        "value": "0.1.0"
+                      }
+                    }
+                  }
+                }
+              },
+              "operationId": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "InvokeA2A"
+                }
+              },
+              "tags": [
+                {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "A2A"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "parameters": {},
+        "responses": {},
+        "tags": [],
+        "securityDefinitions": {},
+        "security": []
+      }
+    },
+    {
+      "input": "Connectors/{connector.logistics}_policytemplateinstances.json",
+      "output": "Connectors/connector-logistics_policytemplateinstances.json",
+      "format": "json",
+      "schema": {
+        "$scalar": {
+          "type": "null",
+          "value": null
+        }
+      }
+    },
+    {
+      "input": "Connectors/{connector.order-tools}.xml",
+      "output": "Connectors/connector-order-tools.xml",
+      "format": "xml",
+      "namespaces": {
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+      },
+      "schema": {
+        "tag": "Connector",
+        "attributes": {},
+        "text": null,
+        "children": [
+          {
+            "tag": "connectorid",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.order-tools.guid",
+                "form": "guid",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent.",
+            "children": []
+          },
+          {
+            "tag": "displayname",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.order-tools.display",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "iconbrandcolor",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.order-tools",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "connectortype",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "openapidefinition",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.order-tools",
+                "prefix": "/Connector/",
+                "suffix": "_openapidefinition.json",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "policytemplateinstances",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.order-tools",
+                "prefix": "/Connector/",
+                "suffix": "_policytemplateinstances.json",
+                "type": "string"
+              }
+            },
+            "children": []
+          },
+          {
+            "tag": "iconblob",
+            "attributes": {},
+            "text": {
+              "$derive": {
+                "name": "connector.order-tools",
+                "prefix": "/Connector/",
+                "suffix": "_iconblob.Png",
+                "type": "string"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "Connectors/{connector.order-tools}_iconblob.Png",
+      "output": "Connectors/connector-order-tools_iconblob.Png",
+      "format": "asset",
+      "asset": "connector-icon.png"
+    },
+    {
+      "input": "Connectors/{connector.order-tools}_openapidefinition.json",
+      "output": "Connectors/connector-order-tools_openapidefinition.json",
+      "format": "json",
+      "schema": {
+        "swagger": {
+          "$scalar": {
+            "type": "string",
+            "value": "2.0"
+          }
+        },
+        "info": {
+          "title": {
+            "$slot": {
+              "kind": "identity",
+              "name": "connector.order-tools.display",
+              "form": "logical",
+              "type": "string"
+            }
+          },
+          "description": {
+            "$scalar": {
+              "type": "string",
+              "value": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent."
+            }
+          },
+          "version": {
+            "$scalar": {
+              "type": "string",
+              "value": "1.0.0"
+            }
+          }
+        },
+        "host": {
+          "$slot": {
+            "kind": "endpoint",
+            "name": "fd_OrderToolsMcpUrl",
+            "projection": "host",
+            "path": "/mcp",
+            "type": "string"
+          }
+        },
+        "basePath": {
+          "$scalar": {
+            "type": "string",
+            "value": "/"
+          }
+        },
+        "schemes": [
+          {
+            "$scalar": {
+              "type": "string",
+              "value": "https"
+            }
+          }
+        ],
+        "paths": {
+          "/mcp": {
+            "post": {
+              "responses": {
+                "200": {
+                  "description": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "Immediate Response"
+                    }
+                  }
+                }
+              },
+              "x-ms-agentic-protocol": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "mcp-streamable-1.0"
+                }
+              },
+              "operationId": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "InvokeServer"
+                }
+              },
+              "summary": {
+                "$slot": {
+                  "kind": "identity",
+                  "name": "connector.order-tools.display",
+                  "form": "logical",
+                  "type": "string"
+                }
+              },
+              "description": {
+                "$scalar": {
+                  "type": "string",
+                  "value": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent."
+                }
+              }
+            }
+          }
+        },
+        "securityDefinitions": {},
+        "security": []
+      }
+    },
+    {
+      "input": "Connectors/{connector.order-tools}_policytemplateinstances.json",
+      "output": "Connectors/connector-order-tools_policytemplateinstances.json",
+      "format": "json",
+      "schema": {
+        "$scalar": {
+          "type": "null",
+          "value": null
+        }
+      }
+    },
+    {
+      "input": "Other/Customizations.xml",
+      "output": "Other/Customizations.xml",
+      "format": "xml",
+      "namespaces": {
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+      },
+      "schema": {
+        "tag": "ImportExportXml",
+        "attributes": {
+          "OrganizationVersion": "9.2.26104.168",
+          "OrganizationSchemaType": "Standard",
+          "CRMServerServiceabilityVersion": "9.2.26104.00168"
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "Entities",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "Roles",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "Workflows",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "FieldSecurityProfiles",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "Templates",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "EntityMaps",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "EntityRelationships",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "OrganizationSettings",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "optionsets",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "CustomControls",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "EntityDataProviders",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "Connectors",
+            "attributes": {},
+            "text": null,
+            "children": []
+          },
+          {
+            "tag": "connectionreferences",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "connectionreference",
+                "attributes": {
+                  "connectionreferencelogicalname": {
+                    "$slot": {
+                      "kind": "identity",
+                      "name": "reference.fd_Foundry",
+                      "form": "logical",
+                      "type": "string"
+                    }
+                  }
+                },
+                "text": null,
+                "children": [
+                  {
+                    "tag": "connectionreferencedisplayname",
+                    "attributes": {},
+                    "text": {
+                      "$slot": {
+                        "kind": "identity",
+                        "name": "reference.fd_Foundry.display",
+                        "form": "logical",
+                        "type": "string"
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "connectorid",
+                    "attributes": {},
+                    "text": "/providers/Microsoft.PowerApps/apis/shared_azureagentservice",
+                    "children": []
+                  },
+                  {
+                    "tag": "iscustomizable",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "promptingbehavior",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statecode",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statuscode",
+                    "attributes": {},
+                    "text": "1",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "connectionreference",
+                "attributes": {
+                  "connectionreferencelogicalname": {
+                    "$slot": {
+                      "kind": "identity",
+                      "name": "reference.fd_Logistics",
+                      "form": "logical",
+                      "type": "string"
+                    }
+                  }
+                },
+                "text": null,
+                "children": [
+                  {
+                    "tag": "connectionreferencedisplayname",
+                    "attributes": {},
+                    "text": {
+                      "$slot": {
+                        "kind": "identity",
+                        "name": "reference.fd_Logistics.display",
+                        "form": "logical",
+                        "type": "string"
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "connectorid",
+                    "attributes": {},
+                    "text": {
+                      "$slot": {
+                        "kind": "identity",
+                        "name": "connector.logistics.api",
+                        "form": "api",
+                        "type": "string"
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "customconnectorid",
+                    "attributes": {},
+                    "text": null,
+                    "children": [
+                      {
+                        "tag": "connectorid",
+                        "attributes": {},
+                        "text": {
+                          "$slot": {
+                            "kind": "identity",
+                            "name": "connector.logistics.guid",
+                            "form": "guid",
+                            "type": "string"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "iscustomizable",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "promptingbehavior",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statecode",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statuscode",
+                    "attributes": {},
+                    "text": "1",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "connectionreference",
+                "attributes": {
+                  "connectionreferencelogicalname": {
+                    "$slot": {
+                      "kind": "identity",
+                      "name": "reference.fd_OrderTools",
+                      "form": "logical",
+                      "type": "string"
+                    }
+                  }
+                },
+                "text": null,
+                "children": [
+                  {
+                    "tag": "connectionreferencedisplayname",
+                    "attributes": {},
+                    "text": {
+                      "$slot": {
+                        "kind": "identity",
+                        "name": "reference.fd_OrderTools",
+                        "form": "logical",
+                        "type": "string"
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "connectorid",
+                    "attributes": {},
+                    "text": {
+                      "$slot": {
+                        "kind": "identity",
+                        "name": "connector.order-tools.api",
+                        "form": "api",
+                        "type": "string"
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "customconnectorid",
+                    "attributes": {},
+                    "text": null,
+                    "children": [
+                      {
+                        "tag": "connectorid",
+                        "attributes": {},
+                        "text": {
+                          "$slot": {
+                            "kind": "identity",
+                            "name": "connector.order-tools.guid",
+                            "form": "guid",
+                            "type": "string"
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "iscustomizable",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "promptingbehavior",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statecode",
+                    "attributes": {},
+                    "text": "0",
+                    "children": []
+                  },
+                  {
+                    "tag": "statuscode",
+                    "attributes": {},
+                    "text": "1",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Languages",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "Language",
+                "attributes": {},
+                "text": "1033",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": "Other/Solution.xml",
+      "output": "Other/Solution.xml",
+      "format": "xml",
+      "namespaces": {
+        "ns0": "http://www.w3.org/2001/XMLSchema-instance",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+      },
+      "schema": {
+        "tag": "ImportExportXml",
+        "attributes": {
+          "version": "9.2.26104.168",
+          "SolutionPackageVersion": "9.2",
+          "languagecode": "1033",
+          "generatedBy": "CrmLive",
+          "OrganizationVersion": "9.2.26104.168",
+          "OrganizationSchemaType": "Standard",
+          "CRMServerServiceabilityVersion": "9.2.26104.00168"
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "SolutionManifest",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "UniqueName",
+                "attributes": {},
+                "text": "FrontDoor",
+                "children": []
+              },
+              {
+                "tag": "LocalizedNames",
+                "attributes": {},
+                "text": null,
+                "children": [
+                  {
+                    "tag": "LocalizedName",
+                    "attributes": {
+                      "description": "Front Door",
+                      "languagecode": "1033"
+                    },
+                    "text": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Descriptions",
+                "attributes": {},
+                "text": null,
+                "children": []
+              },
+              {
+                "tag": "Version",
+                "attributes": {},
+                "text": "1.0.0.0",
+                "children": []
+              },
+              {
+                "tag": "Managed",
+                "attributes": {},
+                "text": "0",
+                "children": []
+              },
+              {
+                "tag": "Publisher",
+                "attributes": {},
+                "text": null,
+                "children": [
+                  {
+                    "tag": "UniqueName",
+                    "attributes": {},
+                    "text": "FrontDoor",
+                    "children": []
+                  },
+                  {
+                    "tag": "LocalizedNames",
+                    "attributes": {},
+                    "text": null,
+                    "children": [
+                      {
+                        "tag": "LocalizedName",
+                        "attributes": {
+                          "description": "Front Door",
+                          "languagecode": "1033"
+                        },
+                        "text": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Descriptions",
+                    "attributes": {},
+                    "text": null,
+                    "children": []
+                  },
+                  {
+                    "tag": "EMailAddress",
+                    "attributes": {
+                      "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                    },
+                    "text": null,
+                    "children": []
+                  },
+                  {
+                    "tag": "SupportingWebsiteUrl",
+                    "attributes": {
+                      "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                    },
+                    "text": null,
+                    "children": []
+                  },
+                  {
+                    "tag": "CustomizationPrefix",
+                    "attributes": {},
+                    "text": "fd",
+                    "children": []
+                  },
+                  {
+                    "tag": "CustomizationOptionValuePrefix",
+                    "attributes": {},
+                    "text": "10000",
+                    "children": []
+                  },
+                  {
+                    "tag": "Addresses",
+                    "attributes": {},
+                    "text": null,
+                    "children": [
+                      {
+                        "tag": "Address",
+                        "attributes": {},
+                        "text": null,
+                        "children": [
+                          {
+                            "tag": "AddressNumber",
+                            "attributes": {},
+                            "text": "1",
+                            "children": []
+                          },
+                          {
+                            "tag": "AddressTypeCode",
+                            "attributes": {},
+                            "text": "1",
+                            "children": []
+                          },
+                          {
+                            "tag": "City",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "County",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Country",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Fax",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "FreightTermsCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "ImportSequenceNumber",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Latitude",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line1",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line2",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line3",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Longitude",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Name",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PostalCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PostOfficeBox",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PrimaryContactName",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "ShippingMethodCode",
+                            "attributes": {},
+                            "text": "1",
+                            "children": []
+                          },
+                          {
+                            "tag": "StateOrProvince",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone1",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone2",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone3",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "TimeZoneRuleVersionNumber",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UPSZone",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UTCOffset",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UTCConversionTimeZoneCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "Address",
+                        "attributes": {},
+                        "text": null,
+                        "children": [
+                          {
+                            "tag": "AddressNumber",
+                            "attributes": {},
+                            "text": "2",
+                            "children": []
+                          },
+                          {
+                            "tag": "AddressTypeCode",
+                            "attributes": {},
+                            "text": "1",
+                            "children": []
+                          },
+                          {
+                            "tag": "City",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "County",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Country",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Fax",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "FreightTermsCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "ImportSequenceNumber",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Latitude",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line1",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line2",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Line3",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Longitude",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Name",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PostalCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PostOfficeBox",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "PrimaryContactName",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "ShippingMethodCode",
+                            "attributes": {},
+                            "text": "1",
+                            "children": []
+                          },
+                          {
+                            "tag": "StateOrProvince",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone1",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone2",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "Telephone3",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "TimeZoneRuleVersionNumber",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UPSZone",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UTCOffset",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          },
+                          {
+                            "tag": "UTCConversionTimeZoneCode",
+                            "attributes": {
+                              "{http://www.w3.org/2001/XMLSchema-instance}nil": "true"
+                            },
+                            "text": null,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "RootComponents",
+                "attributes": {},
+                "text": null,
+                "children": [
+                  {
+                    "tag": "RootComponent",
+                    "attributes": {
+                      "type": "372",
+                      "id": {
+                        "$slot": {
+                          "kind": "identity",
+                          "name": "connector.logistics.guid",
+                          "form": "guid",
+                          "braces": true,
+                          "type": "string"
+                        }
+                      },
+                      "schemaName": {
+                        "$slot": {
+                          "kind": "identity",
+                          "name": "connector.logistics",
+                          "form": "logical",
+                          "type": "string"
+                        }
+                      },
+                      "behavior": "0"
+                    },
+                    "text": null,
+                    "children": []
+                  },
+                  {
+                    "tag": "RootComponent",
+                    "attributes": {
+                      "type": "372",
+                      "id": {
+                        "$slot": {
+                          "kind": "identity",
+                          "name": "connector.order-tools.guid",
+                          "form": "guid",
+                          "braces": true,
+                          "type": "string"
+                        }
+                      },
+                      "schemaName": {
+                        "$slot": {
+                          "kind": "identity",
+                          "name": "connector.order-tools",
+                          "form": "logical",
+                          "type": "string"
+                        }
+                      },
+                      "behavior": "0"
+                    },
+                    "text": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "MissingDependencies",
+                "attributes": {},
+                "text": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": "botcomponents/{component.customer-care}/botcomponent.xml",
+      "output": "botcomponents/component-customer-care/botcomponent.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "botcomponent",
+        "attributes": {
+          "schemaname": {
+            "$slot": {
+              "kind": "identity",
+              "name": "component.customer-care",
+              "form": "logical",
+              "type": "string"
+            }
+          }
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "componenttype",
+            "attributes": {},
+            "text": "9",
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Answers credit policy and credit request eligibility questions about delivered product. Never opens credit requests; use the Order tools for that.",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": "Customer Care agent",
+            "children": []
+          },
+          {
+            "tag": "parentbotid",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "schemaname",
+                "attributes": {},
+                "text": {
+                  "$slot": {
+                    "kind": "identity",
+                    "name": "bot",
+                    "form": "logical",
+                    "type": "string"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "statecode",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "statuscode",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "botcomponents/{component.customer-care}/data",
+      "output": "botcomponents/component-customer-care/data",
+      "format": "yaml",
+      "schema": {
+        "$yaml": {
+          "fields": {
+            "kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "ConnectorTool"
+              }
+            },
+            "authMode": {
+              "$scalar": {
+                "type": "string",
+                "value": "Invoker"
+              }
+            },
+            "connectionReference": {
+              "$slot": {
+                "kind": "identity",
+                "name": "reference.fd_Foundry",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "connectorId": {
+              "$scalar": {
+                "type": "string",
+                "value": "/providers/Microsoft.PowerApps/apis/shared_azureagentservice"
+              }
+            },
+            "operationId": {
+              "$scalar": {
+                "type": "string",
+                "value": "InvokeAgent"
+              }
+            },
+            "toolInputs": [
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "api-version"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "2025-11-15-preview"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "body.agent.type"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "agent_reference"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "body.agent.name"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "customer-care-agent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "layout": [
+            {
+              "prefix": "kind: ",
+              "path": [
+                "kind"
+              ]
+            },
+            {
+              "prefix": "authMode: ",
+              "path": [
+                "authMode"
+              ]
+            },
+            {
+              "prefix": "connectionReference: ",
+              "path": [
+                "connectionReference"
+              ]
+            },
+            {
+              "prefix": "connectorId: ",
+              "path": [
+                "connectorId"
+              ]
+            },
+            {
+              "prefix": "operationId: ",
+              "path": [
+                "operationId"
+              ]
+            },
+            {
+              "literal": "toolInputs:"
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                0,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "defaultValue"
+              ]
+            },
+            {
+              "literal": ""
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                1,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "defaultValue"
+              ]
+            },
+            {
+              "literal": ""
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                2,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "defaultValue"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "botcomponents/{component.supply-chain}/botcomponent.xml",
+      "output": "botcomponents/component-supply-chain/botcomponent.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "botcomponent",
+        "attributes": {
+          "schemaname": {
+            "$slot": {
+              "kind": "identity",
+              "name": "component.supply-chain",
+              "form": "logical",
+              "type": "string"
+            }
+          }
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "componenttype",
+            "attributes": {},
+            "text": "9",
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Answers stock, availability and substitute questions for the Houston distribution center from the catalog and Houston stock levels. Includes SKU IDs; use the Logistics agent for delivery dates and add-ons.",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": "Supply Chain agent",
+            "children": []
+          },
+          {
+            "tag": "parentbotid",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "schemaname",
+                "attributes": {},
+                "text": {
+                  "$slot": {
+                    "kind": "identity",
+                    "name": "bot",
+                    "form": "logical",
+                    "type": "string"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "statecode",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "statuscode",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "botcomponents/{component.supply-chain}/data",
+      "output": "botcomponents/component-supply-chain/data",
+      "format": "yaml",
+      "schema": {
+        "$yaml": {
+          "fields": {
+            "kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "ConnectorTool"
+              }
+            },
+            "authMode": {
+              "$scalar": {
+                "type": "string",
+                "value": "Invoker"
+              }
+            },
+            "connectionReference": {
+              "$slot": {
+                "kind": "identity",
+                "name": "reference.fd_Foundry",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "connectorId": {
+              "$scalar": {
+                "type": "string",
+                "value": "/providers/Microsoft.PowerApps/apis/shared_azureagentservice"
+              }
+            },
+            "operationId": {
+              "$scalar": {
+                "type": "string",
+                "value": "InvokeAgent"
+              }
+            },
+            "toolInputs": [
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "api-version"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "2025-11-15-preview"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "body.agent.type"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "agent_reference"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "body.agent.name"
+                  }
+                },
+                "value": {
+                  "kind": {
+                    "$scalar": {
+                      "type": "string",
+                      "value": "ValueReference"
+                    }
+                  },
+                  "type": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "type": {
+                          "$scalar": {
+                            "type": "string",
+                            "value": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultValue": {
+                    "$json": {
+                      "type": "string",
+                      "schema": {
+                        "$scalar": {
+                          "type": "string",
+                          "value": "supply-chain-agent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "layout": [
+            {
+              "prefix": "kind: ",
+              "path": [
+                "kind"
+              ]
+            },
+            {
+              "prefix": "authMode: ",
+              "path": [
+                "authMode"
+              ]
+            },
+            {
+              "prefix": "connectionReference: ",
+              "path": [
+                "connectionReference"
+              ]
+            },
+            {
+              "prefix": "connectorId: ",
+              "path": [
+                "connectorId"
+              ]
+            },
+            {
+              "prefix": "operationId: ",
+              "path": [
+                "operationId"
+              ]
+            },
+            {
+              "literal": "toolInputs:"
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                0,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                0,
+                "value",
+                "defaultValue"
+              ]
+            },
+            {
+              "literal": ""
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                1,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                1,
+                "value",
+                "defaultValue"
+              ]
+            },
+            {
+              "literal": ""
+            },
+            {
+              "prefix": "  - name: ",
+              "path": [
+                "toolInputs",
+                2,
+                "name"
+              ]
+            },
+            {
+              "literal": "    value:"
+            },
+            {
+              "prefix": "      kind: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "kind"
+              ]
+            },
+            {
+              "prefix": "      type: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "type"
+              ]
+            },
+            {
+              "prefix": "      defaultValue: ",
+              "path": [
+                "toolInputs",
+                2,
+                "value",
+                "defaultValue"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "botcomponents/{component.logistics}/botcomponent.xml",
+      "output": "botcomponents/component-logistics/botcomponent.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "botcomponent",
+        "attributes": {
+          "schemaname": {
+            "$slot": {
+              "kind": "identity",
+              "name": "component.logistics",
+              "form": "logical",
+              "type": "string"
+            }
+          }
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "componenttype",
+            "attributes": {},
+            "text": "9",
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": "Logistics agent",
+            "children": []
+          },
+          {
+            "tag": "parentbotid",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "schemaname",
+                "attributes": {},
+                "text": {
+                  "$slot": {
+                    "kind": "identity",
+                    "name": "bot",
+                    "form": "logical",
+                    "type": "string"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "statecode",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "statuscode",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "botcomponents/{component.logistics}/data",
+      "output": "botcomponents/component-logistics/data",
+      "format": "yaml",
+      "schema": {
+        "$yaml": {
+          "fields": {
+            "kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "AgentToAgentTool"
+              }
+            },
+            "connectionReference": {
+              "$slot": {
+                "kind": "identity",
+                "name": "reference.fd_Logistics",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "connectorId": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.logistics.api",
+                "form": "api",
+                "type": "string"
+              }
+            },
+            "operationId": {
+              "$scalar": {
+                "type": "string",
+                "value": "InvokeA2A"
+              }
+            }
+          },
+          "layout": [
+            {
+              "prefix": "kind: ",
+              "path": [
+                "kind"
+              ]
+            },
+            {
+              "prefix": "connectionReference: ",
+              "path": [
+                "connectionReference"
+              ]
+            },
+            {
+              "prefix": "connectorId: ",
+              "path": [
+                "connectorId"
+              ]
+            },
+            {
+              "prefix": "operationId: ",
+              "path": [
+                "operationId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "botcomponents/{component.order-tools}/botcomponent.xml",
+      "output": "botcomponents/component-order-tools/botcomponent.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "botcomponent",
+        "attributes": {
+          "schemaname": {
+            "$slot": {
+              "kind": "identity",
+              "name": "component.order-tools",
+              "form": "logical",
+              "type": "string"
+            }
+          }
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "componenttype",
+            "attributes": {},
+            "text": "9",
+            "children": []
+          },
+          {
+            "tag": "description",
+            "attributes": {},
+            "text": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent.",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": "Order tools",
+            "children": []
+          },
+          {
+            "tag": "parentbotid",
+            "attributes": {},
+            "text": null,
+            "children": [
+              {
+                "tag": "schemaname",
+                "attributes": {},
+                "text": {
+                  "$slot": {
+                    "kind": "identity",
+                    "name": "bot",
+                    "form": "logical",
+                    "type": "string"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "statecode",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "statuscode",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "botcomponents/{component.order-tools}/data",
+      "output": "botcomponents/component-order-tools/data",
+      "format": "yaml",
+      "schema": {
+        "$yaml": {
+          "fields": {
+            "kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "McpTool"
+              }
+            },
+            "authMode": {
+              "$scalar": {
+                "type": "string",
+                "value": "Invoker"
+              }
+            },
+            "connectionReference": {
+              "$slot": {
+                "kind": "identity",
+                "name": "reference.fd_OrderTools",
+                "form": "logical",
+                "type": "string"
+              }
+            },
+            "connectorId": {
+              "$slot": {
+                "kind": "identity",
+                "name": "connector.order-tools.api",
+                "form": "api",
+                "type": "string"
+              }
+            },
+            "operationId": {
+              "$scalar": {
+                "type": "string",
+                "value": "InvokeServer"
+              }
+            }
+          },
+          "layout": [
+            {
+              "prefix": "kind: ",
+              "path": [
+                "kind"
+              ]
+            },
+            {
+              "prefix": "authMode: ",
+              "path": [
+                "authMode"
+              ]
+            },
+            {
+              "prefix": "connectionReference: ",
+              "path": [
+                "connectionReference"
+              ]
+            },
+            {
+              "prefix": "connectorId: ",
+              "path": [
+                "connectorId"
+              ]
+            },
+            {
+              "prefix": "operationId: ",
+              "path": [
+                "operationId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "bots/{bot}/bot.xml",
+      "output": "bots/bot/bot.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "bot",
+        "attributes": {
+          "schemaname": {
+            "$slot": {
+              "kind": "identity",
+              "name": "bot",
+              "form": "logical",
+              "type": "string"
+            }
+          }
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "agentlifecycle",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "authenticationmode",
+            "attributes": {},
+            "text": "2",
+            "children": []
+          },
+          {
+            "tag": "authenticationtrigger",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "language",
+            "attributes": {},
+            "text": "1033",
+            "children": []
+          },
+          {
+            "tag": "name",
+            "attributes": {},
+            "text": "Front Door",
+            "children": []
+          },
+          {
+            "tag": "runtimeprovider",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "template",
+            "attributes": {},
+            "text": "cliagent-1.0.0",
+            "children": []
+          },
+          {
+            "tag": "timezoneruleversionnumber",
+            "attributes": {},
+            "text": "4",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "bots/{bot}/configuration.json",
+      "output": "bots/bot/configuration.json",
+      "format": "json",
+      "schema": {
+        "categories": [],
+        "channels": [
+          {
+            "id": {
+              "$scalar": {
+                "type": "string",
+                "value": "Microsoft365Copilot"
+              }
+            },
+            "channelId": {
+              "$scalar": {
+                "type": "string",
+                "value": "Microsoft365Copilot"
+              }
+            },
+            "channelSpecifier": {
+              "$scalar": {
+                "type": "null",
+                "value": null
+              }
+            },
+            "displayName": {
+              "$scalar": {
+                "type": "null",
+                "value": null
+              }
+            }
+          },
+          {
+            "id": {
+              "$scalar": {
+                "type": "string",
+                "value": "MsTeams"
+              }
+            },
+            "channelId": {
+              "$scalar": {
+                "type": "string",
+                "value": "MsTeams"
+              }
+            },
+            "channelSpecifier": {
+              "$scalar": {
+                "type": "null",
+                "value": null
+              }
+            },
+            "displayName": {
+              "$scalar": {
+                "type": "null",
+                "value": null
+              }
+            }
+          }
+        ],
+        "settings": {},
+        "publishOnCreate": {
+          "$scalar": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        "publishOnImport": {
+          "$scalar": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        "deferredProvisioning": {
+          "$scalar": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        "isLightweightBot": {
+          "$scalar": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        "$kind": {
+          "$scalar": {
+            "type": "string",
+            "value": "BotConfiguration"
+          }
+        },
+        "recognizer": {
+          "$kind": {
+            "$scalar": {
+              "type": "string",
+              "value": "CLICopilotRecognizer"
+            }
+          }
+        },
+        "agentSettings": {
+          "$kind": {
+            "$scalar": {
+              "type": "string",
+              "value": "AgentSettings"
+            }
+          },
+          "model": {
+            "$kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "ModelConfig"
+              }
+            },
+            "series": {
+              "$scalar": {
+                "type": "string",
+                "value": "Auto"
+              }
+            }
+          },
+          "instructions": {
+            "$kind": {
+              "$scalar": {
+                "type": "string",
+                "value": "Instructions"
+              }
+            },
+            "segments": [
+              {
+                "$kind": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "StaticSegment"
+                  }
+                },
+                "value": {
+                  "$scalar": {
+                    "type": "string",
+                    "value": "You are the Front Door for Caldova Provisions sales reps.\n\nReply format\nSend exactly one user-visible message per turn, after all tools finish. Call tools silently. Never send commentary, progress updates, acknowledgements, plans or other interim messages. This rule applies before, between and after tool calls on every channel. For every non-email reply, write two or three sentences in one paragraph. This budget includes the required source attribution. Begin each non-email answer with the exact handling name and its conclusion in the first complete sentence. Never write a standalone affirmation, negation or acknowledgement anywhere in a reply. This includes Yes, No, Sure, Certainly, OK and similar expressions. Remove these words rather than give them a separate sentence. Name each handling agent or tool inside a sentence that gives the result. Use the exact routing names below, including Order tools for order history and credit requests. Omit preambles, repeated summaries, follow-up offers and unnecessary questions. Keep every required fact, even when you need the third sentence. Start every email answer with 'Front Door:' on its own line before the subject and draft. This label is mandatory even when the draft uses earlier agent or tool results. Use fewer than 120 words for the whole answer, including the label, subject, draft and signature. For a direct non-email answer, begin the first sentence with Front Door and its conclusion.\n\nRequired content\nFor eligibility, ask the Customer Care agent for every applicable condition and exclusion. Keep the affected cases, reporting window, arrival condition, product-on-delivery condition, delivered-case limit and post-delivery mishandling exclusion. Use only eligibility conditions from the policy. Never add a condition or approval step. Opening a credit request records the request. Opening one is not an eligibility condition. For a credit request, report the ordered product, delivered and affected cases, and returned credit request ID. For stock, keep each requested quantity, SKU ID, availability and approved substitute with its SKU ID. For delivery, keep the date, time window, route, and every added item's SKU ID and case count. For an email, summarize the credit request and ID, substitute and bun SKUs and quantities, and delivery details. Do not replace a condition or exclusion with a vague phrase such as 'subject to policy'.\n\nRouting and actions\nSend stock, availability and substitute questions to the Supply Chain agent. Send credit policy and credit request eligibility questions to the Customer Care agent. Use the Order tools for order history and for opening or checking credit requests. Send delivery dates and add-ons to the Logistics agent. When a sales rep asks to add items to a delivery, send every item to the Logistics agent in one request. Include exact SKU IDs and cases. For an out-of-stock item, use its approved substitute. Asking for substitutes means the customer has already approved them. Do not ask for confirmation or hold any item back.\n\nBefore sending, check every required fact against the tool results and the conversation. Remove acknowledgement-only sentences before counting the remaining sentences. For a non-email reply, combine sentences until at most three remain. Remove optional wording, never a required fact or attribution. Send only the completed answer."
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "creationSource": {
+          "$scalar": {
+            "type": "string",
+            "value": "CopilotStudioMcp"
+          }
+        }
+      }
+    },
+    {
+      "input": "environmentvariabledefinitions/fd_FoundryProjectEndpoint/environmentvariabledefinition.xml",
+      "output": "environmentvariabledefinitions/fd_FoundryProjectEndpoint/environmentvariabledefinition.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "environmentvariabledefinition",
+        "attributes": {
+          "schemaname": "fd_FoundryProjectEndpoint"
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "description",
+            "attributes": {
+              "default": "Deployment endpoint supplied at deployment time."
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "Deployment endpoint supplied at deployment time.",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "displayname",
+            "attributes": {
+              "default": "FoundryProjectEndpoint"
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "FoundryProjectEndpoint",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "introducedversion",
+            "attributes": {},
+            "text": "1.0",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "isrequired",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "secretstore",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "type",
+            "attributes": {},
+            "text": "100000000",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "environmentvariabledefinitions/fd_LogisticsAgentCardUrl/environmentvariabledefinition.xml",
+      "output": "environmentvariabledefinitions/fd_LogisticsAgentCardUrl/environmentvariabledefinition.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "environmentvariabledefinition",
+        "attributes": {
+          "schemaname": "fd_LogisticsAgentCardUrl"
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "description",
+            "attributes": {
+              "default": "Deployment endpoint supplied at deployment time."
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "Deployment endpoint supplied at deployment time.",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "displayname",
+            "attributes": {
+              "default": "LogisticsAgentCardUrl"
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "LogisticsAgentCardUrl",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "introducedversion",
+            "attributes": {},
+            "text": "1.0",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "isrequired",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "secretstore",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "type",
+            "attributes": {},
+            "text": "100000000",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "input": "environmentvariabledefinitions/fd_OrderToolsMcpUrl/environmentvariabledefinition.xml",
+      "output": "environmentvariabledefinitions/fd_OrderToolsMcpUrl/environmentvariabledefinition.xml",
+      "format": "xml",
+      "schema": {
+        "tag": "environmentvariabledefinition",
+        "attributes": {
+          "schemaname": "fd_OrderToolsMcpUrl"
+        },
+        "text": null,
+        "children": [
+          {
+            "tag": "description",
+            "attributes": {
+              "default": "Deployment endpoint supplied at deployment time."
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "Deployment endpoint supplied at deployment time.",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "displayname",
+            "attributes": {
+              "default": "OrderToolsMcpUrl"
+            },
+            "text": null,
+            "children": [
+              {
+                "tag": "label",
+                "attributes": {
+                  "description": "OrderToolsMcpUrl",
+                  "languagecode": "1033"
+                },
+                "text": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "introducedversion",
+            "attributes": {},
+            "text": "1.0",
+            "children": []
+          },
+          {
+            "tag": "iscustomizable",
+            "attributes": {},
+            "text": "1",
+            "children": []
+          },
+          {
+            "tag": "isrequired",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "secretstore",
+            "attributes": {},
+            "text": "0",
+            "children": []
+          },
+          {
+            "tag": "type",
+            "attributes": {},
+            "text": "100000000",
+            "children": []
+          }
+        ]
+      }
+    }
+  ],
+  "archive": [
+    "customizations.xml",
+    "solution.xml",
+    "Connector/{connector.logistics}_openapidefinition.json",
+    "Connector/{connector.logistics}_policytemplateinstances.json",
+    "Connector/{connector.logistics}_iconblob.Png",
+    "Connector/{connector.order-tools}_openapidefinition.json",
+    "Connector/{connector.order-tools}_policytemplateinstances.json",
+    "Connector/{connector.order-tools}_iconblob.Png",
+    "botcomponents/{component.order-tools}/data",
+    "botcomponents/{component.supply-chain}/data",
+    "botcomponents/{component.logistics}/data",
+    "botcomponents/{component.customer-care}/data",
+    "bots/{bot}/configuration.json",
+    "bots/{bot}/bot.xml",
+    "botcomponents/{component.order-tools}/botcomponent.xml",
+    "botcomponents/{component.supply-chain}/botcomponent.xml",
+    "botcomponents/{component.logistics}/botcomponent.xml",
+    "botcomponents/{component.customer-care}/botcomponent.xml",
+    "Assets/botcomponent_connectionreferenceset.xml",
+    "environmentvariabledefinitions/fd_LogisticsAgentCardUrl/environmentvariabledefinition.xml",
+    "environmentvariabledefinitions/fd_FoundryProjectEndpoint/environmentvariabledefinition.xml",
+    "environmentvariabledefinitions/fd_OrderToolsMcpUrl/environmentvariabledefinition.xml",
+    "[Content_Types].xml"
+  ]
+}

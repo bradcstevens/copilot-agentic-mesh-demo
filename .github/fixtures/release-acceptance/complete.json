@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "attempt": 2,
+  "m365": {
+    "started_at": "2026-12-06T14:00:00Z",
+    "finished_at": "2026-12-06T14:05:00Z",
+    "reset": "pass",
+    "prechecks": "pass",
+    "prompts": [
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": true},
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false}
+    ]
+  },
+  "teams": {
+    "started_at": "2026-12-06T14:10:00Z",
+    "finished_at": "2026-12-06T14:15:00Z",
+    "reset": "pass",
+    "prechecks": "pass",
+    "prompts": [
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false},
+      {"result": "pass", "connection_required": false}
+    ]
+  }
+}

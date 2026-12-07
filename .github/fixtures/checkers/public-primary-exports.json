@@ -1,0 +1,1095 @@
+[
+  {
+    "name": "public primary permits the exact reviewed uploader download assignment",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/ci-azure-command.py": "UPLOAD_URL = \"<approved-upload-url>\"\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary permits the exact reviewed azd release download",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-azd-url>\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary rejects uploader query additions",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/ci-azure-command.py": "UPLOAD_URL = \"<approved-upload-url>?unreviewed\"\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects uploader fragment additions",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/ci-azure-command.py": "UPLOAD_URL = \"<approved-upload-url>#unreviewed\"\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects another uploader commit",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/ci-azure-command.py": "UPLOAD_URL = \"<unreviewed-upload-pin>\"\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects azd query additions",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-azd-url>?unreviewed\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects azd fragment additions",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-azd-url>#unreviewed\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects another azd version",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<unreviewed-azd-version>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "reviewed uploader digest is not exempt in another path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/unknown.py": "UPLOAD_URL = \"<approved-upload-url>\"\n"},
+    "exit": 1, "diagnostic": "digest-like"
+  },
+  {
+    "name": "reviewed uploader digest is not exempt in another assignment",
+    "checker": "export", "profile": "public-primary",
+    "files": {"scripts/ci-azure-command.py": "UNKNOWN_URL = \"<approved-upload-url>\"\n"},
+    "exit": 1, "diagnostic": "digest-like"
+  },
+  {
+    "name": "public primary rejects an encoded split-host reference in an exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"https%3A%2F%2Fgit<hygiene-000A-percent>hub.com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference at <redacted path>:1"
+  },
+  {
+    "name": "source exports reject a bidi character in an exported path",
+    "checker": "export",
+    "files": {"probe-<hygiene-202E-raw>.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+202E (raw) at <redacted path>:1"
+  },
+  {
+    "name": "public primary rejects an encoded zero-width character in an exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"probe-<hygiene-200B-JSON>.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+200B (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "source exports reject an encoded zero-width character in an exported path",
+    "checker": "export",
+    "files": {"probe-<hygiene-200B-JSON>.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+200B (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "public primary rejects an encoded fullwidth host in an exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"https%3A%2F%2F<hygiene-FF47-percent>ithub.com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+FF47 (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "source exports reject an encoded fullwidth host in an exported path",
+    "checker": "export",
+    "files": {"https%3A%2F%2F<hygiene-FF47-percent>ithub.com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+FF47 (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "public primary rejects an encoded ideographic host dot in an exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"https%3A%2F%2Fgithub<hygiene-3002-percent>com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+3002 (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "source exports reject an encoded ideographic host dot in an exported path",
+    "checker": "export",
+    "files": {"https%3A%2F%2Fgithub<hygiene-3002-percent>com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+3002 (decoded) at <redacted path>:1"
+  },
+  {
+    "name": "public primary permits an allowed exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"data/portable-source.txt": "Portable source.\n"},
+    "exit": 0
+  },
+  {
+    "name": "source exports permit an allowed exported path",
+    "checker": "export",
+    "files": {"data/portable-source.txt": "Portable source.\n"},
+    "exit": 0
+  },
+  {
+    "name": "source exports reject an encoded split-host reference in an exported path",
+    "checker": "export",
+    "files": {"https%3A%2F%2Fgit<hygiene-000A-percent>hub.com%2Fsynthetic-private%2Frecord.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference at <redacted path>:1"
+  },
+  {
+    "name": "public primary rejects a bidi character in an exported path",
+    "checker": "export", "profile": "public-primary",
+    "files": {"probe-<hygiene-202E-raw>.txt": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "disallowed text character U+202E (raw) at <redacted path>:1"
+  },
+  {
+    "name": "public primary permits contributor guidance",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"AGENTS.md": "Read the coding standards.\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary scanner scans its own source",
+    "checker": "export",
+    "profile": "public-primary",
+    "include_scanner": true,
+    "files": {},
+    "exit": 0
+  },
+  {
+    "name": "public primary permits its public issue references",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See #<synthetic-issue-number> in this public repository.\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary rejects unreviewed repository references",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See <synthetic-private-repository>/issues/<synthetic-issue-number>.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects qualified unknown issue references",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See synthetic-private/record#<synthetic-issue-number>.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary does not include internal guidance",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"docs/agents/private.md": "Internal operating instructions.\n"},
+    "exit": 1,
+    "diagnostic": "internal operator material"
+  },
+  {
+    "name": "public primary still verifies local links",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"AGENTS.md": "Read [guidance](missing.md).\n"},
+    "exit": 1,
+    "diagnostic": "missing local link"
+  },
+  {
+    "name": "public primary strict scan requires name configuration",
+    "checker": "export",
+    "profile": "public-primary",
+    "missing_name_config": true,
+    "files": {"README.md": "Portable source.\n"},
+    "exit": 1,
+    "diagnostic": "configuration"
+  },
+  {
+    "name": "public primary distinguishes documentation hostnames from repositories",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See https://docs.github.com/en/actions/reference/workflows-and-actions/variables\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary rejects traversal out of a reviewed repository",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See <synthetic-public-traversal>.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects an encoded unreviewed repository",
+    "checker": "export",
+    "profile": "public-primary",
+    "files": {"README.md": "See <synthetic-encoded-private-repository>.\n"},
+    "exit": 1,
+    "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects raw-content repository references",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-raw-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects API repository references",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-api-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects future GitHub entry points",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-future-github-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary decodes JSON repository escapes",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-json-private-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary decodes HTML repository escapes",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-html-private-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects nonconvergent repository escapes",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-deep-private-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects scp repository references",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-scp-private-repository>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary accepts convergent mixed approved URL escapes",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-mixed-repository>\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary rejects query additions to exact upstream citations",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-upstream-query>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects fragment additions to exact upstream citations",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-upstream-fragment>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects unreviewed pages in the approved repository",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-public-unapproved-page>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects query additions to the approved repository root",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-public-query>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary rejects decoding nonconvergence independently of host detection",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-deep-plain-text>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary allows a fixed point in the fourth decoding round",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "Three changing rounds: %252541\n"},
+    "exit": 0
+  },
+  {
+    "name": "public primary detects a host token inside an unreviewed longer hostname",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<synthetic-future-github-domain>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "public primary checks encoded repository references in paths",
+    "checker": "export", "profile": "public-primary",
+    "files": {"<synthetic-encoded-private-repository>.md": "Portable source.\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review probe plain backslash references retain the complete suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<backslash-reference-plain>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review probe JSON backslash references retain the complete suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<backslash-reference-json>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review probe percent backslash references retain the complete suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<backslash-reference-percent>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review probe HTML backslash references retain the complete suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<backslash-reference-html>\n"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "mixed separators preserve the whole reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-mixed-separators>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "repeated separators preserve the whole reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-repeated-separators>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "lowercase percent backslashes preserve the whole reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-lower-percent-backslash>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "JSON controls cannot truncate a reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-JSON-control-suffix>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host case cannot hide an unknown reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-host-case>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "userinfo cannot disguise an approved host",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-userinfo>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host tokens are detected inside identifiers",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "literal spaces cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "literal tabs cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-tab>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "literal newlines cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-newline>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "scheme spacing cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-scheme-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host spacing cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-host-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "colon spacing cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-colon-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "spacing before encoded separators cannot discard a suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-space-encoded-slash>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "spacing before an encoded control cannot discard a suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-space-encoded-control>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded quotes remain inside the original reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-quote>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded brackets remain inside the original reference",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-bracket>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "unmatched brackets cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-unmatched-bracket>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "parentheses inside a reference cannot discard its suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-internal-parentheses>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "hostname wrappers cannot discard a reference prefix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-prefixed-wrapper>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "HTML whitespace cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-HTML-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded spaces cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-space>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded tabs cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-tab>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded newlines cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-newline>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded carriage returns cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-return>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "encoded formfeeds cannot discard a reference suffix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-encoded-formfeed>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "bare host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-bare>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "API host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-API>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "raw host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-raw>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "content host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-content>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "Pages host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-pages>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "gist host tokens are detected regardless of surrounding text",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<host-span-embedded-gist>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "approved references normalize separator repeats and host case",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-normalized-repository>\n"},
+    "exit": 0
+  },
+  {
+    "name": "approved references normalize escaped separators",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-escaped-separators>\n"},
+    "exit": 0
+  },
+  {
+    "name": "approved references retain ordinary Markdown framing",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<approved-framed-repository>\n"},
+    "exit": 0
+  },
+  {
+    "name": "the exact OIDC hostname predicate is platform syntax not a repository",
+    "checker": "export", "profile": "public-primary",
+    "files": {"predicate.txt": "<approved-OIDC-suffix>"},
+    "exit": 0
+  },
+  {
+    "name": "review split-host web TAB",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-TAB>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host web CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-CR>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host web LF",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host web JSON",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-JSON>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host web percent",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-percent>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host web HTML",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-web-HTML>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API TAB",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-TAB>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-CR>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API LF",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API JSON",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-JSON>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API percent",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-percent>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host API HTML",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-HTML>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw TAB",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-TAB>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-CR>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw LF",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw JSON",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-JSON>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw percent",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-percent>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host raw HTML",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-HTML>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages TAB",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-TAB>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-CR>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages LF",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages JSON",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-JSON>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages percent",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-percent>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host Pages HTML",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-Pages-HTML>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist TAB",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-TAB>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-CR>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist LF",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist JSON",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-JSON>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist percent",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-percent>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "review split-host gist HTML",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-HTML>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "character hygiene rejects raw bidi controls at their source line",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "First line.\n<hygiene-202E-raw>"},
+    "exit": 1, "diagnostic": "disallowed text character U+202E (raw) at README.md:2"
+  },
+  {
+    "name": "character hygiene rejects NUL even in an apparently binary text file",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-0000-raw>"},
+    "exit": 1, "diagnostic": "U+0000 (raw)"
+  },
+  {
+    "name": "character hygiene rejects TAB because the real snapshot uses none",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-0009-raw>"},
+    "exit": 1, "diagnostic": "U+0009 (raw)"
+  },
+  {
+    "name": "character hygiene rejects vertical tab",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-000B-raw>"},
+    "exit": 1, "diagnostic": "U+000B (raw)"
+  },
+  {
+    "name": "character hygiene rejects formfeed",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-000C-raw>"},
+    "exit": 1, "diagnostic": "U+000C (raw)"
+  },
+  {
+    "name": "character hygiene rejects bare CR",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-000D-raw>"},
+    "exit": 1, "diagnostic": "U+000D (raw)"
+  },
+  {
+    "name": "character hygiene rejects DEL",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-007F-raw>"},
+    "exit": 1, "diagnostic": "U+007F (raw)"
+  },
+  {
+    "name": "character hygiene rejects C1 next-line controls",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-0085-raw>"},
+    "exit": 1, "diagnostic": "U+0085 (raw)"
+  },
+  {
+    "name": "character hygiene rejects C1 control sequence introducers",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-009B-raw>"},
+    "exit": 1, "diagnostic": "U+009B (raw)"
+  },
+  {
+    "name": "character hygiene rejects nonbreaking spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-00A0-raw>"},
+    "exit": 1, "diagnostic": "U+00A0 (raw)"
+  },
+  {
+    "name": "character hygiene rejects soft hyphens",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-00AD-raw>"},
+    "exit": 1, "diagnostic": "U+00AD (raw)"
+  },
+  {
+    "name": "character hygiene rejects unassigned characters",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-0378-raw>"},
+    "exit": 1, "diagnostic": "U+0378 (raw)"
+  },
+  {
+    "name": "character hygiene rejects Cyrillic lookalikes",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "g<hygiene-0456-raw>thub"},
+    "exit": 1, "diagnostic": "U+0456 (raw)"
+  },
+  {
+    "name": "character hygiene rejects thin spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-2009-raw>"},
+    "exit": 1, "diagnostic": "U+2009 (raw)"
+  },
+  {
+    "name": "character hygiene rejects zero-width spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-200B-raw>"},
+    "exit": 1, "diagnostic": "U+200B (raw)"
+  },
+  {
+    "name": "character hygiene rejects zero-width joiners",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-200D-raw>"},
+    "exit": 1, "diagnostic": "U+200D (raw)"
+  },
+  {
+    "name": "character hygiene rejects Unicode line separators",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-2028-raw>"},
+    "exit": 1, "diagnostic": "U+2028 (raw)"
+  },
+  {
+    "name": "character hygiene rejects Unicode paragraph separators",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-2029-raw>"},
+    "exit": 1, "diagnostic": "U+2029 (raw)"
+  },
+  {
+    "name": "character hygiene rejects word joiners",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-2060-raw>"},
+    "exit": 1, "diagnostic": "U+2060 (raw)"
+  },
+  {
+    "name": "character hygiene rejects bidi isolates",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-2066-raw>"},
+    "exit": 1, "diagnostic": "U+2066 (raw)"
+  },
+  {
+    "name": "character hygiene rejects ideographic spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-3000-raw>"},
+    "exit": 1, "diagnostic": "U+3000 (raw)"
+  },
+  {
+    "name": "character hygiene rejects ideographic full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-3002-raw>"},
+    "exit": 1, "diagnostic": "U+3002 (raw)"
+  },
+  {
+    "name": "character hygiene rejects private-use characters",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-E000-raw>"},
+    "exit": 1, "diagnostic": "U+E000 (raw)"
+  },
+  {
+    "name": "character hygiene rejects byte-order marks",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FEFF-raw>"},
+    "exit": 1, "diagnostic": "U+FEFF (raw)"
+  },
+  {
+    "name": "character hygiene rejects fullwidth full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF0E-raw>"},
+    "exit": 1, "diagnostic": "U+FF0E (raw)"
+  },
+  {
+    "name": "character hygiene rejects fullwidth colons",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF1A-raw>"},
+    "exit": 1, "diagnostic": "U+FF1A (raw)"
+  },
+  {
+    "name": "character hygiene rejects fullwidth hostname letters",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF47-raw>"},
+    "exit": 1, "diagnostic": "U+FF47 (raw)"
+  },
+  {
+    "name": "character hygiene rejects halfwidth ideographic full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF61-raw>"},
+    "exit": 1, "diagnostic": "U+FF61 (raw)"
+  },
+  {
+    "name": "character hygiene rejects astral private-use characters",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-F0000-raw>"},
+    "exit": 1, "diagnostic": "U+F0000 (raw)"
+  },
+  {
+    "name": "character hygiene rejects noncharacters",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-10FFFF-raw>"},
+    "exit": 1, "diagnostic": "U+10FFFF (raw)"
+  },
+  {
+    "name": "character hygiene rejects JSON bidi controls at the raw source line",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "First line.\n<hygiene-000A-JSON><hygiene-202E-JSON>"},
+    "exit": 1, "diagnostic": "disallowed text character U+202E (decoded) at README.md:2"
+  },
+  {
+    "name": "character hygiene rejects percent bidi controls",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-202E-percent>"},
+    "exit": 1, "diagnostic": "U+202E (decoded)"
+  },
+  {
+    "name": "character hygiene rejects HTML bidi controls",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-202E-HTML>"},
+    "exit": 1, "diagnostic": "U+202E (decoded)"
+  },
+  {
+    "name": "character hygiene rejects JSON zero-width spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-200B-JSON>"},
+    "exit": 1, "diagnostic": "U+200B (decoded)"
+  },
+  {
+    "name": "character hygiene rejects percent zero-width spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-200B-percent>"},
+    "exit": 1, "diagnostic": "U+200B (decoded)"
+  },
+  {
+    "name": "character hygiene rejects HTML zero-width spaces",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-200B-HTML>"},
+    "exit": 1, "diagnostic": "U+200B (decoded)"
+  },
+  {
+    "name": "character hygiene rejects JSON soft hyphens",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-00AD-JSON>"},
+    "exit": 1, "diagnostic": "U+00AD (decoded)"
+  },
+  {
+    "name": "character hygiene rejects percent soft hyphens",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-00AD-percent>"},
+    "exit": 1, "diagnostic": "U+00AD (decoded)"
+  },
+  {
+    "name": "character hygiene rejects HTML soft hyphens",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-00AD-HTML>"},
+    "exit": 1, "diagnostic": "U+00AD (decoded)"
+  },
+  {
+    "name": "character hygiene rejects JSON fullwidth full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF0E-JSON>"},
+    "exit": 1, "diagnostic": "U+FF0E (decoded)"
+  },
+  {
+    "name": "character hygiene rejects percent fullwidth full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF0E-percent>"},
+    "exit": 1, "diagnostic": "U+FF0E (decoded)"
+  },
+  {
+    "name": "character hygiene rejects HTML fullwidth full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-FF0E-HTML>"},
+    "exit": 1, "diagnostic": "U+FF0E (decoded)"
+  },
+  {
+    "name": "character hygiene rejects JSON ideographic full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-3002-JSON>"},
+    "exit": 1, "diagnostic": "U+3002 (decoded)"
+  },
+  {
+    "name": "character hygiene rejects percent ideographic full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-3002-percent>"},
+    "exit": 1, "diagnostic": "U+3002 (decoded)"
+  },
+  {
+    "name": "character hygiene rejects HTML ideographic full stops",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<hygiene-3002-HTML>"},
+    "exit": 1, "diagnostic": "U+3002 (decoded)"
+  },
+  {
+    "name": "source exports enforce raw character hygiene too",
+    "checker": "export",
+    "files": {"README.md": "<hygiene-200B-raw>"},
+    "exit": 1, "diagnostic": "U+200B (raw)"
+  },
+  {
+    "name": "source exports enforce decoded character hygiene too",
+    "checker": "export",
+    "files": {"README.md": "<hygiene-200B-JSON>"},
+    "exit": 1, "diagnostic": "U+200B (decoded)"
+  },
+  {
+    "name": "split host tokens reject even when the completed URL would be approved",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-approved-host>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "CRLF inside a host remains forbidden despite valid line endings",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-CRLF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "a contiguous approved host elsewhere cannot cover a split host",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-covered>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host-token checks include splits inside the API prefix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-API-prefix>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host-token checks include splits inside the raw prefix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-raw-prefix>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "host-token checks include splits inside the gist prefix",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<split-host-gist-prefix>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "ordinary CRLF text remains accepted",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "Portable source.\r\nTwo lines.\r\n"},
+    "exit": 0
+  },
+  {
+    "name": "all printable ASCII remains accepted",
+    "checker": "export", "profile": "public-primary",
+    "files": {"README.md": "<printable-ASCII>"},
+    "exit": 0
+  },
+  {
+    "name": "source exports reject literal split-host LF too",
+    "checker": "export",
+    "files": {"README.md": "<split-host-web-LF>"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "source exports reject decoded split-host LF too",
+    "checker": "export",
+    "files": {"README.md": "https://git<hygiene-000A-JSON>hub.com/synthetic-private/record"},
+    "exit": 1, "diagnostic": "unreviewed repository reference"
+  },
+  {
+    "name": "source export scanner scans its own source",
+    "checker": "export",
+    "include_scanner": true,
+    "files": {},
+    "exit": 0
+  }
+]

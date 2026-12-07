@@ -1,0 +1,70 @@
+[
+  {
+    "name": "zero-indent-uppercase",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - uses: example/action@<upper-hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-step-name-first",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - name: Synthetic\n      uses: example/action@<hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-with-next-job",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - uses: example/action@<hex-40>\n  second:\n    steps:\n    - uses: example/action@<hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-quoted-version-comment",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - uses: 'example/action@<hex-40>' # synthetic version\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-literal-fake-uses",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - run: |\n        uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "zero-indent-input-sequence",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - uses: ./synthetic\n      with:\n        steps:\n        - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "zero-indent-scalar-before-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - run: >-\n        uses: example/action@<hex-40>\n    - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "zero-indent-comment-after-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  synthetic:\n    steps:\n    - uses: example/action@<hex-40>\n      # uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  }
+]

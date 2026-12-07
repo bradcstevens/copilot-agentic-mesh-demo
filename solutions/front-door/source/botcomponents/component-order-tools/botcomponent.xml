@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<botcomponent schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.order-tools&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+  <componenttype>9</componenttype>
+  <description>Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Order tools</name>
+  <parentbotid>
+    <schemaname>{"$runtime":{"kind":"identity","name":"bot","form":"logical","type":"string"}}</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,157 @@
+name: Test, deploy and destroy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'docs/**', 'data/README.md', '.github/fixtures/checkers/README.md']
+  workflow_dispatch:
+    inputs:
+      model_capacity:
+        description: Model capacity (integer from 1 to 100)
+        type: string
+        default: '20'
+      fail_after_deploy:
+        description: Fail after deployment to exercise cleanup and failure artifacts
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: ephemeral-azure-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+
+  deploy:
+    name: Deploy and smoke-test
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: ci
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Validate configuration before any Azure changes
+        run: python3 scripts/ci-azure-command.py prepare
+      - name: Install Azure Developer CLI
+        run: python3 scripts/ci-azure-command.py install
+      - name: Authenticate Azure tools
+        run: python3 scripts/ci-azure-command.py authenticate
+      - name: Initialize this run's environment
+        run: python3 scripts/ci-azure-command.py initialize
+      - name: Deploy and run the postdeploy smoke checks
+        run: python3 scripts/ci-azure-command.py deploy
+      - name: Deliberately fail after deployment
+        if: ${{ inputs.fail_after_deploy }}
+        run: python3 scripts/ci-azure-command.py fail
+      - name: Redact smoke artifact with the full run inventory
+        if: ${{ always() }}
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py publish-smoke
+      - name: Save smoke output, including for a later cleanup failure
+        if: ${{ always() }}
+        uses: ./.github/actions/quiet-azure-upload
+        with:
+          operation: upload-smoke
+      - name: Clear private staging and authentication
+        if: ${{ always() }}
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py clear
+
+  cleanup:
+    name: Destroy, purge and verify
+    needs: [checks, deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    environment: ci
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    env:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        timeout-minutes: 2
+        with:
+          persist-credentials: false
+      - name: Install Azure Developer CLI
+        timeout-minutes: 2
+        run: python3 scripts/ci-azure-command.py install
+      - name: Authenticate Azure tools
+        timeout-minutes: 2
+        run: python3 scripts/ci-azure-command.py authenticate
+      - name: Recreate only this run's cleanup context
+        timeout-minutes: 2
+        run: python3 scripts/ci-azure-command.py context
+      - name: Capture provisioning failures before destruction
+        id: provisioning_capture
+        if: ${{ always() }}
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py provisioning
+      - name: Capture pre-destroy diagnostics
+        id: pre_destroy
+        if: ${{ always() }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci-azure-command.py diagnostics
+      - name: Redact cleanup artifacts with the full run inventory
+        id: redact_cleanup
+        if: ${{ always() }}
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py publish-cleanup
+      - name: Save pre-destroy diagnostics before cleanup
+        id: pre_destroy_upload
+        if: ${{ always() }}
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/quiet-azure-upload
+        with:
+          operation: upload-pre
+      - name: Always destroy, purge and verify this environment
+        id: destroy
+        if: ${{ always() }}
+        timeout-minutes: 60
+        run: python3 scripts/ci-azure-command.py destroy
+      - name: Save failure diagnostics
+        if: ${{ always() && (needs.deploy.result != 'success' || steps.destroy.outcome != 'success') }}
+        timeout-minutes: 2
+        uses: ./.github/actions/quiet-azure-upload
+        with:
+          operation: upload-failure
+      - name: Report cleanup result
+        if: ${{ always() }}
+        timeout-minutes: 1
+        env:
+          CLEANUP_RESULT: ${{ steps.destroy.outcome }}
+          PROVISIONING_RESULT: ${{ steps.provisioning_capture.outcome }}
+          CAPTURE_RESULT: ${{ steps.pre_destroy.outcome }}
+          CAPTURE_UPLOAD_RESULT: ${{ steps.pre_destroy_upload.outcome }}
+          REDACTION_RESULT: ${{ steps.redact_cleanup.outcome }}
+        run: python3 scripts/ci-azure-command.py report
+      - name: Clear private staging and authentication
+        if: ${{ always() }}
+        timeout-minutes: 1
+        run: python3 scripts/ci-azure-command.py clear

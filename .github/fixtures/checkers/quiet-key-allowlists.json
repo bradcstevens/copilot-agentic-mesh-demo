@@ -1,0 +1,163 @@
+[
+  {
+    "name": "quiet-job-container-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    container:\n      image: python:3.12\n      env:\n        BASH_ENV: scripts/startup.sh\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-container-options-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    container:\n      image: python:3.12\n      options: --env BASH_ENV=scripts/startup.sh\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-services-env-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    services:\n      helper:\n        image: python:3.12\n        env:\n          BASH_ENV: scripts/startup.sh\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-strategy-matrix-env-payload",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    strategy:\n      matrix:\n        include:\n          - env:\n              BASH_ENV: scripts/startup.sh\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-reusable-workflow-uses",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    uses: ./.github/workflows/reusable.yml\n    secrets:\n      app: ${{ secrets.POWER_PLATFORM_APP_ID }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-approved-action-still-forbidden-as-job-uses",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    uses: actions/checkout@<hex-40>\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-unknown-future-key",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    future-execution-mode: synthetic\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-unknown-future-key",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - future-execution-mode: synthetic\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-secrets-mapping-without-reusable-uses",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    secrets:\n      app: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-continue-on-error-false",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    continue-on-error: false\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-literal-bash-shell-override",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - shell: bash\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-repository-root-directory-override",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - working-directory: .\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-continue-on-error-false",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - continue-on-error: false\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-self-hosted-runner",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    runs-on: self-hosted\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-job-expression-runner-selection",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    runs-on: ${{ vars.RUNNER }}\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-rejects-chatty-checkout-with-approved-keys",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  prepare:\n    steps:\n      - run: echo source-check\n  login:\n    name: Login check\n    runs-on: ubuntu-latest\n    environment: copilot-studio\n    permissions:\n      contents: read\n      id-token: write\n    timeout-minutes: 10\n    if: ${{ success() }}\n    needs: prepare\n    concurrency:\n      group: power-platform-check\n      cancel-in-progress: false\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - name: Checkout\n        id: checkout\n        if: ${{ success() }}\n        timeout-minutes: 2\n        uses: actions/checkout@<hex-40>\n        with:\n          persist-credentials: false\n        env: {}\n      - name: Check\n        id: check\n        if: ${{ success() }}\n        timeout-minutes: 2\n        run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-step-action-inputs-on-run-without-action",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n        with:\n          persist-credentials: false\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "quiet-workflow-approved-defaults-without-job-or-step-overrides",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults:\n  run:\n    shell: bash\n    working-directory: .\njobs:\n  login:\n    runs-on: ubuntu-latest\n    env:\n      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\n    steps:\n      - run: python3 scripts/ci-private-command.py check\n"
+    },
+    "exit": 0
+  }
+]

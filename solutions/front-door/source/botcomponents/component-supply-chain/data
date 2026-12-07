@@ -1,0 +1,40 @@
+{
+  "kind": "ConnectorTool",
+  "authMode": "Invoker",
+  "connectionReference": {
+    "$runtime": {
+      "kind": "identity",
+      "name": "reference.fd_Foundry",
+      "form": "logical",
+      "type": "string"
+    }
+  },
+  "connectorId": "/providers/Microsoft.PowerApps/apis/shared_azureagentservice",
+  "operationId": "InvokeAgent",
+  "toolInputs": [
+    {
+      "name": "api-version",
+      "value": {
+        "kind": "ValueReference",
+        "type": "{\"type\":\"string\"}",
+        "defaultValue": "\"2025-11-15-preview\""
+      }
+    },
+    {
+      "name": "body.agent.type",
+      "value": {
+        "kind": "ValueReference",
+        "type": "{\"type\":\"string\"}",
+        "defaultValue": "\"agent_reference\""
+      }
+    },
+    {
+      "name": "body.agent.name",
+      "value": {
+        "kind": "ValueReference",
+        "type": "{\"type\":\"string\"}",
+        "defaultValue": "\"supply-chain-agent\""
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<botcomponent_connectionreferenceset>
+  <botcomponent_connectionreference botcomponentid.schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.customer-care&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}" connectionreferenceid.connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_Foundry&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+  <botcomponent_connectionreference botcomponentid.schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.supply-chain&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}" connectionreferenceid.connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_Foundry&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+  <botcomponent_connectionreference botcomponentid.schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.logistics&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}" connectionreferenceid.connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_Logistics&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+  <botcomponent_connectionreference botcomponentid.schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.order-tools&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}" connectionreferenceid.connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_OrderTools&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+</botcomponent_connectionreferenceset>

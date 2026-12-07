@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ImportExportXml OrganizationVersion="9.2.26104.168" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26104.00168">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <CustomControls />
+  <EntityDataProviders />
+  <Connectors />
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_Foundry&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+      <connectionreferencedisplayname>{"$runtime":{"kind":"identity","name":"reference.fd_Foundry.display","form":"logical","type":"string"}}</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_azureagentservice</connectorid>
+      <iscustomizable>0</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_Logistics&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+      <connectionreferencedisplayname>{"$runtime":{"kind":"identity","name":"reference.fd_Logistics.display","form":"logical","type":"string"}}</connectionreferencedisplayname>
+      <connectorid>{"$runtime":{"kind":"identity","name":"connector.logistics.api","form":"api","type":"string"}}</connectorid>
+      <customconnectorid>
+        <connectorid>{"$runtime":{"kind":"identity","name":"connector.logistics.guid","form":"guid","type":"string"}}</connectorid>
+      </customconnectorid>
+      <iscustomizable>0</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;reference.fd_OrderTools&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+      <connectionreferencedisplayname>{"$runtime":{"kind":"identity","name":"reference.fd_OrderTools","form":"logical","type":"string"}}</connectionreferencedisplayname>
+      <connectorid>{"$runtime":{"kind":"identity","name":"connector.order-tools.api","form":"api","type":"string"}}</connectorid>
+      <customconnectorid>
+        <connectorid>{"$runtime":{"kind":"identity","name":"connector.order-tools.guid","form":"guid","type":"string"}}</connectorid>
+      </customconnectorid>
+      <iscustomizable>0</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

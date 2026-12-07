@@ -1,0 +1,619 @@
+[
+  {
+    "name": "quiet-uploader-public-source-pin",
+    "checker": "export",
+    "files": {
+      "scripts/ci-azure-command.py": "UPLOAD_ACTION = \"actions/upload-artifact@<hex-40>\"\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "quiet-uploader-other-constant-rejected",
+    "checker": "export",
+    "files": {
+      "scripts/ci-azure-command.py": "PRIVATE_VALUE = \"actions/upload-artifact@<hex-40>\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like"
+  },
+  {
+    "name": "quiet-uploader-source-pin-other-path-rejected",
+    "checker": "export",
+    "files": {
+      "scripts/unknown.py": "UPLOAD_ACTION = \"actions/upload-artifact@<hex-40>\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like"
+  },
+  {
+    "name": "quiet-uploader-unknown-source-rejected",
+    "checker": "export",
+    "files": {
+      "scripts/ci-azure-command.py": "UPLOAD_ACTION = \"future/action@<hex-40>\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like"
+  },
+  {
+    "name": "html-decimal-semicolon",
+    "checker": "export",
+    "files": {"fixture.txt": "&#58;\n"},
+    "exit": 0
+  },
+  {
+    "name": "html-decimal-no-semicolon",
+    "checker": "export",
+    "files": {"fixture.txt": "&#58\n"},
+    "exit": 0
+  },
+  {
+    "name": "html-decimal-double-encoded",
+    "checker": "export",
+    "files": {"fixture.txt": "&amp;#58;\n"},
+    "exit": 0
+  },
+  {
+    "name": "html-decimal-triple-encoded",
+    "checker": "export",
+    "files": {"fixture.txt": "&amp;amp;#64;\n"},
+    "exit": 0
+  },
+  {
+    "name": "html-decimal-deeper-no-semicolon-exceeds-decoding-budget",
+    "checker": "export",
+    "files": {"fixture.txt": "<synthetic-deep-html-character-reference>\n"},
+    "exit": 1,
+    "diagnostic": "text decoding did not converge"
+  },
+  {
+    "name": "issue-reference-bare",
+    "checker": "export",
+    "files": {"fixture.txt": "#<synthetic-issue-number>\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-parenthesized",
+    "checker": "export",
+    "files": {"fixture.txt": "(#<synthetic-issue-number>)\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-period",
+    "checker": "export",
+    "files": {"fixture.txt": "#<synthetic-issue-number>.\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-label",
+    "checker": "export",
+    "files": {"fixture.txt": "issue #<synthetic-issue-number>\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "pull-reference-label",
+    "checker": "export",
+    "files": {"fixture.txt": "PR #<synthetic-issue-number>\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-line-start",
+    "checker": "export",
+    "files": {"fixture.txt": "ordinary first line\n#<synthetic-issue-number> remains private\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-after-entity",
+    "checker": "export",
+    "files": {"fixture.txt": "&#58;#<synthetic-next-issue-number>\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "issue-reference-after-entity-no-semicolon",
+    "checker": "export",
+    "files": {"fixture.txt": "&#58#<synthetic-next-issue-number>\n"},
+    "exit": 1,
+    "diagnostic": "private-source reference is forbidden"
+  },
+  {
+    "name": "recovered-export-real-step",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "recovered-export-zero-indent-step",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: example/action@<hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "recovered-export-uppercase-step",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: EXAMPLE/ACTION@<upper-hex-40>\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "recovered-export-block-script",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-quoted-script",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: \"uses: example/action@<hex-40>\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-multiline-quoted-script",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: \"echo start\n          uses: example/action@<hex-40>\n          echo end\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-input",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n        with:\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-comment",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      # uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-plain-continuation",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "recovered-export-flow-metadata",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: [\n  uses: example/action@<hex-40>\n]\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo done\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "quoted-pin-'",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: 'example/action@<hex-40>'\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-quoted-pin-'",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: 'example/action@<hex-40>'\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "multiline-run-'",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: 'echo start\n          uses: example/action@<hex-40>\n          echo end'\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "quoted-pin-\"",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: \"example/action@<hex-40>\"\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "zero-indent-quoted-pin-\"",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: \"example/action@<hex-40>\"\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "multiline-run-\"",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: \"echo start\n          uses: example/action@<hex-40>\n          echo end\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|-6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|-4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: |\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|--6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |-\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|--4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: |-\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|+-6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |+\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar-|+-4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: |+\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->-6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: >\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->-4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: >\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->--6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: >-\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->--4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: >-\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->+-6",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: >+\n          cat <<'END'\n          uses: example/action@<hex-40>\n          END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "scalar->+-4",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n    - run: >+\n        cat <<'END'\n        uses: example/action@<hex-40>\n        END\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-step",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - {uses: example/action@<hex-40>}\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-quoted-step",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - {'uses': 'example/action@<hex-40>'}\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-input-mapping",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: ./synthetic\n        with: {uses: example/action@<hex-40>}\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-input-sequence",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: ./synthetic\n        with:\n          steps:\n            - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-input-nested-jobs",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: ./synthetic\n        with:\n          jobs:\n            exercise:\n              steps:\n                - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "field-ownership-comment-suffix",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo done # uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "digest-outside-workflow",
+    "checker": "export",
+    "files": {
+      "fixture.txt": "uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "digest-in-shell-file",
+    "checker": "export",
+    "files": {
+      "fixture.sh": "uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "workflow-wrong-extension",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.txt": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "workflow-nested-directory",
+    "checker": "export",
+    "files": {
+      ".github/workflows/nested/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "extra-comment-digest",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40> # <hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "extra-value-digest",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n        name: <hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "short-pin",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-32>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "long-pin",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-41>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "encoding-crlf-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\r\non: workflow_dispatch\r\npermissions: {}\r\njobs:\r\n  exercise:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: example/action@<hex-40>\r\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "encoding-crlf-fake",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\r\non: workflow_dispatch\r\npermissions: {}\r\njobs:\r\n  exercise:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - run: |\r\n          uses: example/action@<hex-40>\r\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "encoding-bom-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "<hygiene-FEFF-raw>name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "disallowed text character U+FEFF"
+  },
+  {
+    "name": "encoding-bom-fake",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "<hygiene-FEFF-raw>name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "encoding-invalid-utf8-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-structure]",
+    "prefix_bytes": [
+      255,
+      10
+    ]
+  },
+  {
+    "name": "encoding-invalid-utf8-fake",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "name: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden",
+    "prefix_bytes": [
+      255,
+      10
+    ]
+  },
+  {
+    "name": "encoding-binary-real",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "<hygiene-0000-raw>\nname: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-structure]"
+  },
+  {
+    "name": "encoding-binary-fake",
+    "checker": "export",
+    "files": {
+      ".github/workflows/probe.yml": "<hygiene-0000-raw>\nname: Synthetic\non: workflow_dispatch\npermissions: {}\njobs:\n  exercise:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          uses: example/action@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "digest-like material is forbidden"
+  },
+  {
+    "name": "private-generated-artifact",
+    "checker": "export",
+    "files": {
+      "COPILOT_STUDIO_SETUP.md": "synthetic\n"
+    },
+    "exit": 1,
+    "diagnostic": "private or generated artifact"
+  },
+  {
+    "name": "credential-pattern",
+    "checker": "export",
+    "files": {
+      "fixture.txt": "Bearer <hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "possible credential or token"
+  },
+  {
+    "name": "private-guid-pattern",
+    "checker": "export",
+    "files": {
+      "fixture.txt": "<synthetic-guid>\n"
+    },
+    "exit": 1,
+    "diagnostic": "private GUID"
+  },
+  {
+    "name": "account-address-pattern",
+    "checker": "export",
+    "files": {
+      "fixture.txt": "<synthetic-email>\n"
+    },
+    "exit": 1,
+    "diagnostic": "account address"
+  },
+  {
+    "name": "resource-host-pattern",
+    "checker": "export",
+    "files": {
+      "fixture.txt": "<synthetic-host>\n"
+    },
+    "exit": 1,
+    "diagnostic": "deployment hostname"
+  }
+]

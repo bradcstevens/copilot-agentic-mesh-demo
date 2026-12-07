@@ -1,0 +1,255 @@
+[
+  {
+    "name": "azure-path-overrides-stale-exemption-without-secrets",
+    "checker": "repository",
+    "workflow_registry": {
+      ".github/workflows/probe.yml": {
+        "login": "azure-exempt"
+      }
+    },
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  login:\n    environment: ci\n    steps:\n      - run: az account show\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-capacity-input-cannot-enter-rendered-environment",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  deploy:\n    environment: ci\n    steps:\n      - env:\n          REQUESTED_MODEL_CAPACITY: ${{ inputs.model_capacity }}\n        run: python3 scripts/ci-azure-command.py prepare\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-missing-environment-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-dynamic-step-label-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    environment: ci\n    steps:\n      - name: ${{ vars.FUTURE_PRIVATE_VALUE }}\n        run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-dynamic-environment-cannot-hide-execution",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    environment: ${{ 'ci' }}\n    steps:\n      - run: python3 scripts/future-helper.py\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-mapping-environment-cannot-hide-execution",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    environment:\n      name: ci\n    steps:\n      - run: python3 scripts/future-helper.py\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-unknown-environment-fails-closed",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    environment: future-ci-environment\n    steps:\n      - run: python3 scripts/future-helper.py\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-wrapper-preserves-unconditional-cleanup",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  deploy:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py deploy\n  cleanup:\n    needs: deploy\n    if: ${{ always() }}\n    environment: ci\n    steps:\n      - if: ${{ always() }}\n        run: python3 scripts/ci-azure-command.py destroy\n",
+      "scripts/ci-cleanup.py": "import subprocess\nsubprocess.run(['azd', 'down', '--force', '--purge'])\n",
+      "scripts/ci-azure-command.py": "def execute(operation):\n    if operation == 'destroy':\n        run([python, script('ci-cleanup.py')], timeout=3605)\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "azure-wrapper-cleanup-needs-deploy",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  deploy:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py deploy\n  cleanup:\n    if: ${{ always() }}\n    environment: ci\n    steps:\n      - if: ${{ always() }}\n        run: python3 scripts/ci-azure-command.py destroy\n",
+      "scripts/ci-cleanup.py": "import subprocess\nsubprocess.run(['azd', 'down', '--force', '--purge'])\n",
+      "scripts/ci-azure-command.py": "def execute(operation):\n    if operation == 'destroy':\n        run([python, script('ci-cleanup.py')], timeout=3605)\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-cleanup]"
+  },
+  {
+    "name": "azure-wrapper-cleanup-cannot-be-success-only",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  deploy:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py deploy\n  cleanup:\n    needs: deploy\n    if: ${{ success() }}\n    environment: ci\n    steps:\n      - if: ${{ always() }}\n        run: python3 scripts/ci-azure-command.py destroy\n",
+      "scripts/ci-cleanup.py": "import subprocess\nsubprocess.run(['azd', 'down', '--force', '--purge'])\n",
+      "scripts/ci-azure-command.py": "def execute(operation):\n    if operation == 'destroy':\n        run([python, script('ci-cleanup.py')], timeout=3605)\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-cleanup]"
+  },
+  {
+    "name": "azure-wrapper-destroy-must-call-verified-runner",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  deploy:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py deploy\n  cleanup:\n    needs: deploy\n    if: ${{ always() }}\n    environment: ci\n    steps:\n      - if: ${{ always() }}\n        run: python3 scripts/ci-azure-command.py destroy\n",
+      "scripts/ci-cleanup.py": "import subprocess\nsubprocess.run(['azd', 'down', '--force', '--purge'])\n",
+      "scripts/ci-azure-command.py": "def execute(operation):\n    if operation == 'destroy':\n        print('success')\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-cleanup]"
+  },
+  {
+    "name": "azure-literal-operation-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    runs-on: ubuntu-latest\n    environment: ci\n    env:\n      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}\n      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "azure-no-secret-raw-azd-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    steps:\n      - run: azd auth login --no-prompt\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-no-secret-raw-az-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    steps:\n      - run: az account show\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-login-action-no-settings-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    steps:\n      - uses: azure/login@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-variable-identifiers-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    env:\n      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-future-operation-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py future-private-operation\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-shell-hook-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    env:\n      BASH_ENV: startup.sh\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-redirection-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear 2>&1\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-destroy-failure-hidden-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - continue-on-error: true\n        run: python3 scripts/ci-azure-command.py destroy\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-unknown-step-key-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - shell: bash --rcfile startup.sh\n        run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-inherited-default-hook-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\ndefaults:\n  run:\n    shell: bash --rcfile startup.sh\njobs:\n  azure:\n    environment: ci\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-unknown-upload-key-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - uses: ./.github/actions/quiet-azure-upload\n        with:\n          operation: upload-pre\n          path: ci-private\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-only-diagnostic-continuation-approved",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - if: ${{ always() }}\n        continue-on-error: true\n        run: python3 scripts/ci-azure-command.py diagnostics\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "azure-continuation-nonpre-upload-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    steps:\n      - uses: ./.github/actions/quiet-azure-upload\n        continue-on-error: true\n        with:\n          operation: upload-smoke\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-helper-no-secret-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  renamed:\n    steps:\n      - run: python3 scripts/ci-diagnostics.py\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "azure-future-environment-key-rejected",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/probe.yml": "permissions: {}\njobs:\n  azure:\n    environment: ci\n    env:\n      FUTURE_PRIVATE_HOOK: unknown\n    steps:\n      - run: python3 scripts/ci-azure-command.py clear\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  }
+]

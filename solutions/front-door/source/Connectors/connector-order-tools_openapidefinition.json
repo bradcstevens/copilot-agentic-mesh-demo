@@ -1,0 +1,52 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": {
+      "$runtime": {
+        "kind": "identity",
+        "name": "connector.order-tools.display",
+        "form": "logical",
+        "type": "string"
+      }
+    },
+    "description": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent.",
+    "version": "1.0.0"
+  },
+  "host": {
+    "$runtime": {
+      "kind": "endpoint",
+      "name": "fd_OrderToolsMcpUrl",
+      "projection": "host",
+      "path": "/mcp",
+      "type": "string"
+    }
+  },
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Immediate Response"
+          }
+        },
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "operationId": "InvokeServer",
+        "summary": {
+          "$runtime": {
+            "kind": "identity",
+            "name": "connector.order-tools.display",
+            "form": "logical",
+            "type": "string"
+          }
+        },
+        "description": "Look up recent customer orders, open credit requests and look up credit requests by ID. Credit policy judgment belongs to the Customer Care agent."
+      }
+    }
+  },
+  "securityDefinitions": {},
+  "security": []
+}

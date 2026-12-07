@@ -1,0 +1,19 @@
+name: copilot-front-door-demo
+services:
+  a2a-agent:
+    project: ./src/a2a-agent
+    language: python
+    host: containerapp
+    docker:
+      remoteBuild: true
+  mcp-server:
+    project: ./src/mcp-server
+    language: python
+    host: containerapp
+    docker:
+      remoteBuild: true
+hooks:
+  postdeploy:
+    shell: sh
+    run: sh scripts/postdeploy.sh
+    interactive: true # Stream smoke-test output; the script never prompts.

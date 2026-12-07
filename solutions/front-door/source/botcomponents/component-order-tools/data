@@ -1,0 +1,21 @@
+{
+  "kind": "McpTool",
+  "authMode": "Invoker",
+  "connectionReference": {
+    "$runtime": {
+      "kind": "identity",
+      "name": "reference.fd_OrderTools",
+      "form": "logical",
+      "type": "string"
+    }
+  },
+  "connectorId": {
+    "$runtime": {
+      "kind": "identity",
+      "name": "connector.order-tools.api",
+      "form": "api",
+      "type": "string"
+    }
+  },
+  "operationId": "InvokeServer"
+}

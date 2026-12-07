@@ -1,0 +1,115 @@
+name: Front Door deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Sandbox operation; recover restores a draft without publishing
+        type: choice
+        required: true
+        default: deploy
+        options: [deploy, publish, recover]
+      source_revision:
+        description: Reviewed full source commit; empty uses the dispatch commit
+        type: string
+        default: ""
+      baseline_revision:
+        description: Full known-good source commit in the operator release record
+        type: string
+        required: true
+      settings_confirmed:
+        description: The baseline release record uses these current sandbox settings
+        type: boolean
+        required: true
+        default: false
+      recovery_confirmed:
+        description: Prior operation is terminal and published state was inspected
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: front-door-deploy-test
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: copilot-studio-test
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}
+      POWER_PLATFORM_TENANT_ID: ${{ secrets.POWER_PLATFORM_TENANT_ID }}
+      POWER_PLATFORM_ENVIRONMENT_URL: ${{ secrets.POWER_PLATFORM_ENVIRONMENT_URL }}
+      POWER_PLATFORM_COMPONENT_IDENTITIES: ${{ secrets.POWER_PLATFORM_COMPONENT_IDENTITIES }}
+      POWER_PLATFORM_CONNECTION_BINDINGS: ${{ secrets.POWER_PLATFORM_CONNECTION_BINDINGS }}
+      ORDER_TOOLS_MCP_URL: ${{ secrets.ORDER_TOOLS_MCP_URL }}
+      LOGISTICS_AGENT_CARD_URL: ${{ secrets.LOGISTICS_AGENT_CARD_URL }}
+      FOUNDRY_PROJECT_ENDPOINT: ${{ secrets.FOUNDRY_PROJECT_ENDPOINT }}
+    steps:
+      - name: Quiet checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -I - 2>/dev/null <<'PY'
+          import base64, os, re, subprocess, sys
+          success = False
+          try:
+              repository, sha = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"]
+              if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+                  raise ValueError()
+              token = os.environ["GITHUB_TOKEN"]
+              if not token:
+                  raise ValueError()
+              header = "AUTHORIZATION: basic " + base64.b64encode(("x-access-token:" + token).encode()).decode()
+              env = {key: value for key, value in os.environ.items() if key in {"PATH", "HOME", "XDG_CONFIG_HOME", "SSL_CERT_FILE", "SSL_CERT_DIR", "RUNNER_TOOL_CACHE"}}
+              env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"})
+              for args in (["init", "--quiet"], ["remote", "add", "origin", "https://github.com/" + repository], ["fetch", "--no-tags", "--depth=1", "origin", sha], ["checkout", "--detach", "--force", "FETCH_HEAD"]):
+                  result = subprocess.run(["git", "-c", "init.templateDir=", "-c", "core.hooksPath=" + os.devnull, "-c", "http.extraheader=" + header, *args], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+                  if result.returncode:
+                      raise ValueError()
+              if subprocess.run([sys.executable, "-I", ".github/scripts/prepare-python.py"], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60).returncode:
+                  print("bootstrap toolchain: failure")
+                  raise ValueError()
+              success = True
+          except BaseException:
+              pass
+          print("bootstrap: success" if success else "bootstrap: failure")
+          sys.exit(0 if success else 1)
+          PY
+
+      - name: Check deployment settings
+        run: .ci-python/python -E -s scripts/ci-private-command.py deployment-check 2>/dev/null
+
+      - name: Install pinned Power Platform CLI
+        run: .ci-python/python -E -s scripts/ci-private-command.py install 2>/dev/null
+
+      - name: Authenticate with sandbox federation
+        run: .ci-python/python -E -s scripts/ci-private-command.py authenticate 2>/dev/null
+
+      - name: Import reviewed source without publishing
+        if: ${{ inputs.operation == 'deploy' }}
+        run: .ci-python/python -E -s scripts/ci-private-command.py deployment-deploy 2>/dev/null
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish only the verified reviewed draft
+        if: ${{ inputs.operation == 'publish' }}
+        run: .ci-python/python -E -s scripts/ci-private-command.py deployment-publish 2>/dev/null
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Restore the confirmed baseline without publishing
+        if: ${{ inputs.operation == 'recover' }}
+        run: .ci-python/python -E -s scripts/ci-private-command.py deployment-recover 2>/dev/null
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clear authentication and private deployment staging
+        if: ${{ always() }}
+        run: .ci-python/python -E -s scripts/ci-private-command.py clear 2>/dev/null

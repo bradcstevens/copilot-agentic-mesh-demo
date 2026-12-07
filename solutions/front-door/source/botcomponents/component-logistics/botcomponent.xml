@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<botcomponent schemaname="{&quot;$runtime&quot;:{&quot;kind&quot;:&quot;identity&quot;,&quot;name&quot;:&quot;component.logistics&quot;,&quot;form&quot;:&quot;logical&quot;,&quot;type&quot;:&quot;string&quot;}}">
+  <componenttype>9</componenttype>
+  <description>Looks up a customer's next delivery window and adds items to an upcoming delivery. Use for delivery dates, truck schedules and add-ons.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Logistics agent</name>
+  <parentbotid>
+    <schemaname>{"$runtime":{"kind":"identity","name":"bot","form":"logical","type":"string"}}</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

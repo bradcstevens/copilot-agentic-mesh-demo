@@ -1,0 +1,145 @@
+[
+  {
+    "name": "public-check-literal-wrapper",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py repository\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "public-check-raw-compiler",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: python3.12 -m compileall -q src scripts\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-raw-docker",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: docker build ./src/mcp-server\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-raw-env",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: env\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-oidc",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    permissions:\n      id-token: write\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py repository\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-environment",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    environment: ci\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py repository\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-write-permission",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    permissions:\n      contents: write\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py repository\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-unknown-operation",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py future-operation\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-appended-command",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: |\n          python3.12 -E -s .github/scripts/check-public-command.py compile\n          git diff\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-summary",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - run: echo contents >> \"$GITHUB_STEP_SUMMARY\"\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-artifact",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - uses: actions/upload-artifact@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-checkout",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\njobs:\n  check:\n    steps:\n      - uses: actions/checkout@<hex-40>\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-privileged-pr",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "on:\n  pull_request_target:\npermissions: {}\njobs:\n  check:\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py compile\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-permission-shortcut",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: write-all\njobs:\n  check:\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py compile\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-platform-secret",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "permissions: {}\nenv:\n  POWER_PLATFORM_APP_ID: ${{ secrets.POWER_PLATFORM_APP_ID }}\njobs:\n  check:\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py compile\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  },
+  {
+    "name": "public-check-inherited-hook",
+    "checker": "repository",
+    "files": {
+      ".github/workflows/checks.yml": "env:\n  BASH_ENV: hook\npermissions: {}\njobs:\n  check:\n    steps:\n      - run: python3.12 -E -s .github/scripts/check-public-command.py compile\n"
+    },
+    "exit": 1,
+    "diagnostic": "[workflow-output]"
+  }
+]

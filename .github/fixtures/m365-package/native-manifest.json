@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.24/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.24",
+  "version": "1.0.5",
+  "id": "<app-id>",
+  "developer": {
+    "name": "Previous demo identity",
+    "websiteUrl": "https://example.invalid",
+    "privacyUrl": "https://example.invalid/privacy",
+    "termsOfUseUrl": "https://example.invalid/terms",
+    "mpnId": "1234567"
+  },
+  "name": {"short": "Previous demo identity", "full": "Previous demo identity"},
+  "description": {
+    "short": "Synthetic native replay",
+    "full": "A synthetic private native app package."
+  },
+  "icons": {"outline": "outline.png", "color": "color.png"},
+  "accentColor": "#07687d",
+  "bots": [{
+    "botId": "<bot-id>",
+    "isNotificationOnly": false,
+    "supportsFiles": true,
+    "scopes": ["personal", "copilot"],
+    "registrationInfo": {
+      "source": "microsoftCopilotStudio",
+      "environment": "Default-<environment-id>",
+      "schemaName": "copilots/synthetic_agent",
+      "clusterCategory": "prod"
+    },
+    "supportsCalling": true
+  }],
+  "validDomains": [
+    "*.botframework.com",
+    "*.*.botframework.com",
+    "copilotstudio.microsoft.com",
+    "copilotstudio.preview.microsoft.com"
+  ],
+  "copilotAgents": {"customEngineAgents": [{"id": "<engine-id>", "type": "bot"}]}
+}
