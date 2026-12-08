@@ -404,6 +404,7 @@ class Azure:
             "id": f"/subscriptions/synthetic/resourceGroups/{group}/providers/"
                   f"Microsoft.CognitiveServices/accounts/{name}",
             "name": name, "location": "synthetic", "type": "Microsoft.CognitiveServices/accounts",
+            "tags": {"azd-env-name": environment},
         }
 
     def command(self, args, **kwargs):
@@ -433,6 +434,7 @@ class Azure:
                     return json.dumps({"value": [{
                         "id": account_id + "/projects/front-door-project",
                         "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+                        "tags": {"azd-env-name": account_id.split("/resourceGroups/")[1].split("/")[0][3:]},
                     }] if self.project_created else []})
                 assert target.path == "/api/projects/front-door-project/agents"
                 if self.agent_read_error:
@@ -1482,7 +1484,8 @@ def check_discovery_shapes(case=None):
     examples = Azure()
     account = examples.account("ci-123-run")
     project = {"id": account["id"] + "/projects/front-door-project",
-               "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects"}
+               "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+               "tags": {"azd-env-name": "ci-123-run"}}
     good = {"accounts": {"value": [account]}, "projects": {"value": [project]},
             "agents": agent_page(["customer-care-agent", "supply-chain-agent"])}
     cases = []
@@ -1523,6 +1526,14 @@ def check_discovery_shapes(case=None):
                 ("duplicate names", agent_page(["customer-care-agent", "customer-care-agent"])),
             ))
         else:
+            for label, tags in (("missing ownership", None), ("foreign ownership", {
+                    "azd-env-name": "ci-1234-run"})):
+                item = deepcopy(page[key][0])
+                if tags is None:
+                    item.pop("tags")
+                else:
+                    item["tags"] = tags
+                cases.append((kind, label, [{**page, key: [item]}], True))
             cases.extend((kind, label, [body], True) for label, body in (
                 ("wrong continuation", {**empty, "nextLink": False}),
                 ("foreign continuation", {**empty, "nextLink": "https://example.invalid/elsewhere"}),
@@ -1803,11 +1814,79 @@ def check_io_frontdoors():
     print("PASS: all OS process families, subprocess relatives, socket I/O and ctypes loading are denied.")
 
 
+def check_demo_teardown():
+    environment = "synthetic-demo"
+    for mode in ("success", "absent", "Foundry failure", "foreign group", "foreign deployment",
+                 "foreign pending deployment"):
+        events = []
+
+        def run(args, **kwargs):
+            assert 0 < kwargs["timeout"] <= 3300
+            if args[:4] == ["azd", "env", "get-values", "-e"]:
+                value = {"AZURE_ENV_NAME": environment, "AZURE_RESOURCE_GROUP": f"rg-{environment}",
+                         "AZURE_SUBSCRIPTION_ID": "synthetic"}
+                if mode == "absent":
+                    del value["AZURE_RESOURCE_GROUP"]
+            elif args[:2] == ["azd", "down"]:
+                assert args == ["azd", "down", "--force", "--purge", "-e", environment]
+                events.append("azure")
+                return subprocess.CompletedProcess(args, 0, "private-response", "")
+            elif args[1:3] == ["group", "exists"]:
+                value = mode != "absent"
+            elif args[1:3] == ["group", "show"]:
+                value = {"tags": {"azd-env-name": "other" if mode == "foreign group" else environment}}
+            elif args[1:4] == ["deployment", "sub", "list"]:
+                foreign = mode in {"foreign deployment", "foreign pending deployment"}
+                value = [] if mode == "absent" else [{
+                    "name": environment + ("-other" if foreign else "-1"),
+                    "tags": {"azd-env-name": "other" if foreign else environment},
+                    "properties": {"provisioningState": (
+                        "Running" if mode == "foreign pending deployment" else "Succeeded")},
+                }]
+            else:
+                assert args[:2] == ["az", "rest"] and "graph.microsoft.com" not in repr(args)
+                target = CLEANUP.urllib.parse.urlsplit(args[args.index("--url") + 1])
+                account = Azure().account(environment)
+                if target.path.endswith("/accounts"):
+                    value = {"value": [account]}
+                elif target.path.endswith("/projects"):
+                    value = {"value": [{
+                        "id": account["id"] + "/projects/front-door-project",
+                        "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+                        "tags": {"azd-env-name": environment},
+                    }]}
+                elif args[args.index("--method") + 1] == "GET":
+                    value = agent_page(["customer-care-agent", "supply-chain-agent"])
+                else:
+                    events.append("foundry")
+                    if mode == "Foundry failure":
+                        return subprocess.CompletedProcess(args, 1, "", "private-response")
+                    value = {}
+            return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+
+        output = io.StringIO()
+        with patch.object(CLEANUP.subprocess, "run", side_effect=run), redirect_stdout(output):
+            try:
+                CLEANUP.cleanup_demo(environment)
+            except CLEANUP.PrivateFailure as error:
+                assert mode not in {"success", "absent"}
+                assert error.category == (
+                    "demo-teardown-foundry-incomplete" if mode == "Foundry failure"
+                    else "demo-teardown-ownership-unverified")
+            else:
+                assert mode in {"success", "absent"}
+        assert events == (["foundry", "foundry", "azure"]
+                          if mode in {"success", "Foundry failure"} else ["azure"] if mode == "absent" else [])
+        assert "private-response" not in output.getvalue()
+    print("PASS: demo teardown reuses scoped Foundry deletion; failures cannot skip Azure destruction.")
+
+
 def main():
     check_runner_boundary()
     check_runtime_bypasses()
     check_io_frontdoors()
     check_agent_operations()
+    check_demo_teardown()
     check_discovery_shapes()
     check_discovery_mutations()
     check_streamed_graph()
@@ -2019,7 +2098,8 @@ def directory_checks():
                     assert target.path == account["id"] + "/projects"
                     value = {"value": [{"id": account["id"] + "/projects/front-door-project",
                                         "name": "front-door-project",
-                                        "type": "Microsoft.CognitiveServices/accounts/projects"}]}
+                                        "type": "Microsoft.CognitiveServices/accounts/projects",
+                                        "tags": {"azd-env-name": "ci-123-run"}}]}
             elif args[args.index("--method") + 1] == "GET":
                 assert target.hostname.split(".")[0] == "ai-ci-123-run-synthetic"
                 assert target.path == "/api/projects/front-door-project/agents"

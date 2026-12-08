@@ -1,9 +1,11 @@
 """Configure Foundry agents, write the handoff, and smoke-test the public interfaces."""
 
 import argparse
+import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -15,12 +17,15 @@ import requests
 from azure.ai.projects import AIProjectClient
 from azure.ai.projects.models import FileSearchTool, PromptAgentDefinition
 from azure.core.exceptions import (
-    AzureError, ClientAuthenticationError, ServiceRequestError, ServiceResponseError,
+    AzureError, ClientAuthenticationError, HttpResponseError, ServiceRequestError, ServiceResponseError,
 )
 from azure.identity import DefaultAzureCredential
 from openai import AuthenticationError, OpenAIError
 
 ROOT = Path(__file__).resolve().parents[1]
+CLEANUP_SPEC = importlib.util.spec_from_file_location("ci_cleanup", ROOT / "scripts/ci-cleanup.py")
+CLEANUP = importlib.util.module_from_spec(CLEANUP_SPEC)
+CLEANUP_SPEC.loader.exec_module(CLEANUP)
 # Not in the catalog, so the add-on smoke check logs a business error and changes no delivery.
 SMOKE_SKU = "NF-99999"
 FRONT_DOOR_INSTRUCTIONS = (
@@ -204,24 +209,143 @@ def enable_activity(project, credential, endpoint, agent):
     print(f"{agent['display_name']}: Activity readback {json.dumps(config)}", flush=True)
 
 
+def workspace_identity_conflict(error):
+    detail = getattr(error, "error", None)
+    message = getattr(detail, "message", None)
+    return (
+        getattr(error, "status_code", None) == 409
+        and getattr(detail, "code", None) == "conflict"
+        and isinstance(message, str)
+        and re.fullmatch(
+            r"The project workspace identity changed during version creation\. "
+            r"Read the current agent and retry\.(?: \[Request ID: [0-9a-f]{32}\])?",
+            message,
+        ) is not None
+    )
+
+
+def foundry_request_options(deadline):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise CLEANUP.PrivateFailure("foundry-recovery-timeout")
+    return {
+        "retry_total": 0, "connection_timeout": min(10, remaining / 2),
+        "read_timeout": min(10, remaining / 2),
+    }
+
+
+def recover_stale_agent(project, endpoint, agent_name, create, deadline):
+    if agent_name not in ("customer-care-agent", "supply-chain-agent"):
+        raise CLEANUP.PrivateFailure("foundry-stale-ownership-unverified")
+    try:
+        current = project.agents.get(agent_name=agent_name, **foundry_request_options(deadline))
+        if current.name != agent_name or current.object != "agent" or not current.id:
+            raise CLEANUP.PrivateFailure("foundry-stale-ownership-unverified")
+        try:
+            return create(**foundry_request_options(deadline))
+        except HttpResponseError as error:
+            if not workspace_identity_conflict(error):
+                raise CLEANUP.PrivateFailure("foundry-refresh-rejected") from None
+        print("Foundry version recovery: refresh conflict persisted; verifying stale ownership", flush=True)
+    except CLEANUP.PrivateFailure:
+        raise
+    except Exception:
+        raise CLEANUP.PrivateFailure("foundry-refresh-rejected") from None
+
+    try:
+        environment = os.environ["AZURE_ENV_NAME"]
+        subscription = os.environ["AZURE_SUBSCRIPTION_ID"]
+        if (os.environ["AZURE_RESOURCE_GROUP"] != f"rg-{environment}"
+                or os.environ["AZURE_AI_PROJECT_ENDPOINT"].rstrip("/") != endpoint):
+            raise ValueError
+        calls = CLEANUP.PrivateCalls(deadline)
+        matches = [
+            record for owned_endpoint, record in CLEANUP.owned_foundry_projects(calls, environment, subscription)
+            if owned_endpoint == endpoint
+        ]
+        if len(matches) != 1:
+            raise ValueError
+    except Exception:
+        raise CLEANUP.PrivateFailure("foundry-stale-ownership-unverified") from None
+
+    try:
+        created = datetime.fromisoformat(matches[0]["systemData"]["createdAt"].replace("Z", "+00:00"))
+        if created.utcoffset() is None:
+            raise ValueError
+        pages = project.agents.list_versions(
+            agent_name=agent_name, include_drafts=True, limit=100,
+            **foundry_request_options(deadline),
+        ).by_page()
+        versions = list(next(pages))
+        if not versions or pages.continuation_token:
+            raise ValueError
+        keys = set()
+        for version in versions:
+            foundry_request_options(deadline)
+            if (version.name != agent_name or version.object != "agent.version"
+                    or not version.id or version.id in keys
+                    or not isinstance(version.created_at, datetime)
+                    or version.created_at.utcoffset() is None or version.created_at >= created):
+                raise ValueError
+            keys.add(version.id)
+        latest = current.versions.latest
+        if latest.id not in keys:
+            raise ValueError
+        fresh = project.agents.get(agent_name=agent_name, **foundry_request_options(deadline))
+        if fresh.id != current.id or fresh.name != agent_name or fresh.versions.latest.id != latest.id:
+            raise ValueError
+    except Exception:
+        raise CLEANUP.PrivateFailure("foundry-stale-age-unverified") from None
+
+    try:
+        deleted = project.agents.delete(agent_name=agent_name, **foundry_request_options(deadline))
+        if deleted.name != agent_name or deleted.object != "agent.deleted" or deleted.deleted is not True:
+            raise ValueError
+        print("Foundry version recovery: verified stale agent removed; recreating", flush=True)
+        return create(**foundry_request_options(deadline))
+    except Exception:
+        raise CLEANUP.PrivateFailure("foundry-recovery-create-failed") from None
+
+
+def create_foundry_version(project, endpoint, agent, model, store, timeout):
+    deadline = time.monotonic() + timeout
+
+    def create(**options):
+        return project.agents.create_version(
+            agent_name=agent["name"], description=agent["description"],
+            # Foundry has no native display-name field; Copilot Studio uses this label.
+            metadata={"display_name": agent["display_name"]},
+            definition=PromptAgentDefinition(
+                model=model, instructions=agent["instructions"],
+                tools=[FileSearchTool(vector_store_ids=[store])],
+            ),
+            **options,
+        )
+
+    def attempt():
+        try:
+            return create(**foundry_request_options(deadline))
+        except HttpResponseError as error:
+            if workspace_identity_conflict(error):
+                print("Foundry version recovery: refreshing current agent once", flush=True)
+                return recover_stale_agent(project, endpoint, agent["name"], create, deadline)
+            if error.status_code in {408, 429, 500, 502, 503, 504}:
+                raise RuntimeError("foundry-version-transient") from None
+            raise CLEANUP.PrivateFailure("foundry-version-rejected") from None
+        except (ServiceRequestError, ServiceResponseError):
+            raise RuntimeError("foundry-version-transient") from None
+        except AzureError:
+            raise CLEANUP.PrivateFailure("foundry-version-rejected") from None
+
+    return retry_operation(f"{agent['display_name']} create version", attempt, timeout)
+
+
 def configure_foundry(project, openai, credential, endpoint, model, timeout):
     stores = {agent["name"]: upload_documents(openai, agent, timeout) for agent in FOUNDRY_AGENTS}
     versions = {}
     for agent in FOUNDRY_AGENTS:
-        version = retry_operation(
-            f"{agent['display_name']} create version",
-            lambda: project.agents.create_version(
-                agent_name=agent["name"],
-                description=agent["description"],
-                # Foundry has no native display-name field; Copilot Studio uses this label.
-                metadata={"display_name": agent["display_name"]},
-                definition=PromptAgentDefinition(
-                    model=model,
-                    instructions=agent["instructions"],
-                    tools=[FileSearchTool(vector_store_ids=[stores[agent["name"]]])],
-                ),
-            ),
-            timeout,
+        version = create_foundry_version(
+            project, endpoint, agent, model, stores[agent["name"]], timeout,
         )
         versions[agent["name"]] = version.version
         print(f"{agent['display_name']}: created {version.name} version {version.version}", flush=True)

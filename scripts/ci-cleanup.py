@@ -1,4 +1,4 @@
-"""Destroy every environment owned by this GitHub run, including earlier attempts."""
+"""Destroy this GitHub run's environments, or one explicitly selected demo environment."""
 
 import argparse
 import base64
@@ -242,6 +242,47 @@ def private_report(phase, outcome, counts, category=None, started=None, operatio
     print(json.dumps(record, sort_keys=True), flush=True)
 
 
+def owned_foundry_projects(calls, environment, subscription):
+    if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", environment):
+        raise PrivateFailure("ownership")
+    group = f"rg-{environment}"
+    exists = calls.cli(["group", "exists", "--name", group,
+                        "--subscription", subscription])
+    if exists is False:
+        return []
+    if exists is not True:
+        raise PrivateFailure("schema")
+    resource_group = calls.cli(["group", "show", "--name", group,
+                                "--subscription", subscription])
+    if (resource_group.get("tags") or {}).get("azd-env-name") != environment:
+        raise PrivateFailure("ownership")
+    accounts = resources(calls.arm_collection(
+        f"/subscriptions/{subscription}/resourceGroups/{group}/providers/"
+        "Microsoft.CognitiveServices/accounts"), "Microsoft.CognitiveServices/accounts")
+    projects = []
+    for account in accounts:
+        name = account["name"]
+        if (not re.fullmatch(re.escape(f"ai-{environment}-") + r"[a-z0-9]+", name)
+                or (account.get("tags") or {}).get("azd-env-name") != environment):
+            raise PrivateFailure("ownership")
+        expected = (
+            f"/subscriptions/{subscription}/resourceGroups/{group}/providers/"
+            f"Microsoft.CognitiveServices/accounts/{name}"
+        )
+        if account["id"].casefold() != expected.casefold():
+            raise PrivateFailure("ownership")
+        records = resources(calls.arm_collection(expected + "/projects"),
+                            "Microsoft.CognitiveServices/accounts/projects")
+        for project in records:
+            if project["id"].casefold() != (expected + "/projects/front-door-project").casefold():
+                continue
+            if (project.get("tags") or {}).get("azd-env-name") != environment:
+                raise PrivateFailure("ownership")
+            endpoint = f"https://{name}.services.ai.azure.com/api/projects/front-door-project"
+            projects.append((endpoint, project))
+    return projects
+
+
 def cleanup_foundry(environments, subscription, deadline, status=None):
     started = time.monotonic()
     deleted = 0
@@ -252,37 +293,7 @@ def cleanup_foundry(environments, subscription, deadline, status=None):
         calls = PrivateCalls(min(deadline, now + max(0, deadline - now) / (len(targets) - index)),
                              status)
         try:
-            group = f"rg-{environment}"
-            exists = calls.cli(["group", "exists", "--name", group,
-                                "--subscription", subscription])
-            if exists is False:
-                continue
-            if exists is not True:
-                raise PrivateFailure("schema")
-            resource_group = calls.cli(["group", "show", "--name", group,
-                                        "--subscription", subscription])
-            if (resource_group.get("tags") or {}).get("azd-env-name") != environment:
-                raise PrivateFailure("ownership")
-            accounts = resources(calls.arm_collection(
-                f"/subscriptions/{subscription}/resourceGroups/{group}/providers/"
-                "Microsoft.CognitiveServices/accounts"), "Microsoft.CognitiveServices/accounts")
-            for account in accounts:
-                name = account.get("name")
-                if not isinstance(name, str) or not re.fullmatch(
-                        re.escape(f"ai-{environment}-") + r"[a-z0-9]+", name):
-                    raise PrivateFailure("ownership")
-                expected = (
-                    f"/subscriptions/{subscription}/resourceGroups/{group}/providers/"
-                    f"Microsoft.CognitiveServices/accounts/{name}"
-                )
-                if account.get("id", "").casefold() != expected.casefold():
-                    raise PrivateFailure("ownership")
-                projects = resources(calls.arm_collection(expected + "/projects"),
-                                     "Microsoft.CognitiveServices/accounts/projects")
-                if not any(project["id"].casefold() == (expected + "/projects/front-door-project").casefold()
-                           for project in projects):
-                    continue
-                endpoint = f"https://{name}.services.ai.azure.com/api/projects/front-door-project"
+            for endpoint, _ in owned_foundry_projects(calls, environment, subscription):
                 names = calls.agents(endpoint)
                 for agent in ("customer-care-agent", "supply-chain-agent"):
                     if agent not in names:
@@ -300,6 +311,48 @@ def cleanup_foundry(environments, subscription, deadline, status=None):
     private_report("foundry", "incomplete" if failure else "success",
                    {"attempted_agents": deleted}, failure, started)
     return failure is None
+
+
+def cleanup_demo(environment):
+    status = CleanupStatus()
+    calls = PrivateCalls(time.monotonic() + 30, status)
+    try:
+        if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", environment):
+            raise PrivateFailure("ownership")
+        values = private_json(command(
+            ["azd", "env", "get-values", "-e", environment, "--output", "json"],
+            status=status, timeout=calls.timeout(),
+        ))
+        if (values.get("AZURE_ENV_NAME") != environment
+                or values.get("AZURE_RESOURCE_GROUP", f"rg-{environment}") != f"rg-{environment}"):
+            raise PrivateFailure("ownership")
+        subscription = values["AZURE_SUBSCRIPTION_ID"]
+
+        def az(*args):
+            return calls.cli([*args, "--subscription", subscription])
+
+        exists = az("group", "exists", "--name", f"rg-{environment}")
+        if exists is not False:
+            if (exists is not True or
+                    (az("group", "show", "--name", f"rg-{environment}").get("tags") or {}).get(
+                        "azd-env-name") != environment):
+                raise PrivateFailure("ownership")
+        matches = [
+            azd_deployment_matches_environment(environment, deployment)
+            for deployment in az("deployment", "sub", "list")
+        ]
+        if exists and not any(matches):
+            raise PrivateFailure("ownership")
+    except Exception:
+        raise PrivateFailure("demo-teardown-ownership-unverified") from None
+    foundry_ok = cleanup_foundry({environment}, subscription, time.monotonic() + 20, status)
+    try:
+        command(["azd", "down", "-e", environment], status=status, timeout=3300)
+    except Exception:
+        raise PrivateFailure("demo-teardown-azure-failed") from None
+    if not foundry_ok or status.failed:
+        raise PrivateFailure("demo-teardown-foundry-incomplete")
+    print("PASS demo teardown: Foundry deletion and Azure destruction", flush=True)
 
 
 def directory_owner(token):
@@ -472,18 +525,26 @@ def ensure_environment(environment, timeout, status):
              "--environment", environment], status=status, env=context, timeout=timeout())
 
 
+def azd_deployment_matches_environment(environment, deployment):
+    name = deployment["name"]
+    owner = (deployment.get("tags") or {}).get("azd-env-name")
+    # azd 1.33.0 falls back to substring matching even when an environment tag differs.
+    if owner == environment or environment in name:
+        if owner != environment or not re.fullmatch(rf"{re.escape(environment)}(?:-[0-9]+)?", name):
+            raise PrivateFailure("ownership")
+        return True
+    return False
+
+
 def azd_down_is_exact(environment, az):
     exact = False
     for deployment in az("deployment", "sub", "list"):
         if deployment["properties"]["provisioningState"].lower() not in {"succeeded", "failed"}:
             continue
-        name = deployment["name"]
-        owner = (deployment.get("tags") or {}).get("azd-env-name")
-        # azd 1.33.0 falls back to substring matching even when an environment tag differs.
-        if owner == environment or environment in name:
-            if owner != environment or not re.fullmatch(rf"{re.escape(environment)}(?:-[0-9]+)?", name):
-                return False
-            exact = True
+        try:
+            exact = azd_deployment_matches_environment(environment, deployment) or exact
+        except PrivateFailure:
+            return False
     return exact
 
 
@@ -613,7 +674,14 @@ def main(argv=None, *, budget_seconds=3600):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before-deploy", action="store_true",
                         help="Remove this run's leftovers before reusing its stable environment.")
+    parser.add_argument("--demo-environment",
+                        help="Delete the selected demo's Foundry agents, then destroy its Azure resources.")
     args = parser.parse_args(argv)
+    if args.demo_environment is not None:
+        if args.before_deploy:
+            raise PrivateFailure("demo-teardown-invalid-options")
+        cleanup_demo(args.demo_environment)
+        return
     run = os.environ["GITHUB_RUN_ID"]
     if not re.fullmatch(r"[0-9]+", run):
         raise RuntimeError("Invalid GitHub run identity; refusing cleanup.")
@@ -717,6 +785,6 @@ def main(argv=None, *, budget_seconds=3600):
 if __name__ == "__main__":
     try:
         main()
-    except (KeyError, RuntimeError, OSError) as error:
+    except (KeyError, RuntimeError, OSError, PrivateFailure) as error:
         print(f"Cleanup failed: {error}", file=sys.stderr, flush=True)
         sys.exit(1)

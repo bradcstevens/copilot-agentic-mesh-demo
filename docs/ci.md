@@ -863,6 +863,58 @@ grant by date and permission name only. Retain tombstones for 30 days; no
 permanent deletion, new directory role or quota-exhaustion experiment is approved.
 Approval is not evidence that a grant or cleanup has been executed.
 
+The README demo teardown uses `scripts/ci-cleanup.py --demo-environment` with
+the explicitly selected azd environment. It shares CI's resource-group,
+account and project ownership selection and two-agent allowlist, with a
+20-second total Foundry-attempt budget. After ownership preflight, a Foundry
+failure cannot skip `azd down --force --purge` and remains a failed final result.
+This local mode uses the operator's existing Entra sign-in and does not invoke
+the CI Graph phase, grant permissions or delete directory objects. CI continues
+to use its existing OIDC/run-scoped path and budgets.
+
+### Same-environment Foundry recovery
+
+Account deletion and purge alone have left retained agents after same-environment
+recreation. This observation does not establish why retention occurred or promise
+a directory-object cascade. Prevention is Foundry-first teardown; recovery is
+limited to the demo's two reserved agent names in its configured project.
+Do not run concurrent bring-up or teardown operations for one environment.
+
+Postdeploy recognizes only HTTP 409 with service code `conflict` and the exact
+workspace-identity-changed/read-current-agent message, optionally followed by
+the service's request-ID suffix. It reads the current agent and retries version
+creation once. If that same conflict persists, it requires:
+
+- The project endpoint and resource group from this environment's outputs.
+- Exact environment ownership tags on the resource group, derived account and
+  project, using the same scoped Azure discovery as CI cleanup.
+- A timezone-aware project creation timestamp and a complete, nonempty inventory
+  of at most 100 agent versions, including drafts, all strictly older than that
+  timestamp. Missing fields or another page are not evidence of staleness.
+- An unchanged agent and latest version on an immediate final read.
+
+Only then does it delete that one whole stale agent and recreate its version once.
+This removes the retained version history; reconnect back ends after a fresh
+deployment as described in the README. It never deletes another agent, project,
+account or directory object. All recovery calls share the original operation
+deadline, with SDK retries disabled and bounded request timeouts. Ordinary version
+creation retries only transport failures and HTTP 408, 429, 500, 502, 503 or 504;
+identity conflicts and other service failures no longer consume blind retries.
+Refresh and replacement failures stop immediately.
+
+New recovery diagnostics contain fixed stage labels and categories, not service
+messages, request IDs, endpoints or ownership records:
+
+| Category | Action |
+| --- | --- |
+| `foundry-stale-ownership-unverified` | Verify the selected environment's outputs and Azure ownership privately; no stale-agent deletion is authorized. |
+| `foundry-stale-age-unverified` | Investigate missing, changed, current or incomplete version evidence privately; no stale-agent deletion is authorized. |
+| `foundry-refresh-rejected`, `foundry-version-rejected` | Investigate the service failure privately; it did not authorize stale-agent deletion. |
+| `foundry-recovery-timeout` | Stop concurrent operations, verify environment health, then rerun postdeploy. |
+| `foundry-recovery-create-failed` | A verified stale-agent delete may have occurred; rerun postdeploy after checking environment health privately. |
+| `demo-teardown-ownership-unverified` | Correct the selected environment or ownership evidence before teardown; no deletion was started. |
+| `demo-teardown-foundry-incomplete`, `demo-teardown-azure-failed` | Inspect cleanup privately and finish scoped cleanup; do not provision another environment over incomplete teardown. |
+
 ### Lifecycle and observed baseline
 
 [Foundry's identity model](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity)
