@@ -214,6 +214,52 @@ class PublicOutputTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("fixture corpus: failure", output)
 
+    def test_fixture_staging_excludes_generated_files_in_a_guid_shaped_checkout(self):
+        sys.path.insert(0, str(ROOT / ".github/scripts"))
+        self.addCleanup(sys.path.remove, str(ROOT / ".github/scripts"))
+        spec = importlib.util.spec_from_file_location(
+            "fixture_staging", self.root / ".github/scripts/check-checkers.py",
+        )
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        scratch = self.root / sentinels()["private GUID"]
+        scratch.mkdir()
+        workflow = ".github/workflows/probe.yml"
+        script = "scripts/startup.sh"
+        cases = [
+            {
+                "name": "add-inputs", "checker": "repository", "exit": 0,
+                "files": {
+                    workflow: "permissions: {}\njobs:\n  probe:\n    if: false\n"
+                              "    runs-on: ubuntu-latest\n"
+                              "    steps:\n      - run: echo synthetic\n",
+                    script: "echo synthetic\n",
+                },
+            },
+            {"name": "remove-inputs", "checker": "repository", "exit": 0, "files": {}},
+        ]
+        original_command = runner.command
+
+        def generate_unknown_output(args, cwd, *positional, **keywords):
+            original_command(args, cwd, *positional, **keywords)
+            if args[:2] == [sys.executable, ".github/scripts/check-repo.py"]:
+                (cwd / ".github/future-generated").write_text(
+                    sentinels()["private GUID"] + "\n",
+                )
+
+        output = io.StringIO()
+        with patch.object(runner, "command", side_effect=generate_unknown_output), \
+                contextlib.redirect_stdout(output):
+            failures = runner.run_fixtures(scratch, [("workflows.json", cases)])
+        self.assertEqual(failures, [])
+        self.assertEqual(output.getvalue(), "committed checker fixtures: success\n")
+        tracked = subprocess.run(
+            ["git", "ls-files"], cwd=scratch / "repository",
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines()
+        for path in (workflow, script, ".github/future-generated"):
+            self.assertNotIn(path, tracked)
+
     def test_unregistered_suite_families_fail_before_running_without_value_output(self):
         sys.path.insert(0, str(ROOT / ".github/scripts"))
         self.addCleanup(sys.path.remove, str(ROOT / ".github/scripts"))

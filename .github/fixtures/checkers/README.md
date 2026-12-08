@@ -33,6 +33,10 @@ names are redacted, never copied into public logs.
 
 `files` maps scratch-relative paths to UTF-8 input text; null means absent.
 For repository cases, these inputs are staged in an isolated Git repository.
+After the checker sources are staged once, each case stages only the workflow
+directory, synthetic workflow registry and fixture scripts directory, including
+deletions. Generated checker files cannot enter the index or make outcomes depend
+on the checkout path embedded in Python bytecode.
 Optional `working_files` overwrite them after staging, testing the working tree
 and index independently without changing the caller's index.
 Each corpus has an explicit synthetic job-class context. Legacy Azure
