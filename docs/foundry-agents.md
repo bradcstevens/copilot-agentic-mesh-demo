@@ -37,13 +37,14 @@ protocol on readback is treated as success.
 
 The Activity smoke check sends one Entra-authenticated message to the Customer
 Care agent's Activity route with the synthetic Power Platform callback
-`https://api.powerplatform.com/`. Any 2xx passes: it proves callback acceptance,
-not asynchronous reply delivery or a working Copilot Studio connection. A 403
-`Activity serviceUrl is not allowed` fails immediately, names both Foundry agents
-and `AZURE_LOCATION`, and reports that eastus2 is the only region verified on
-2026-12-04. This check creates no extra agents and does not require Copilot Studio.
-Only connection failures, timeouts, HTTP 408, 429 and 5xx use the existing retry
-budget; other non-2xx Activity responses stop immediately.
+`https://api.powerplatform.com/`. HTTP 202 passes: it proves callback acceptance,
+not asynchronous reply delivery or a working Copilot Studio connection. Other
+HTTP responses, including a 403 `Activity serviceUrl is not allowed`, produce
+a warning without retrying and do not block the connector path in
+[ADR 0005](adr/0005-foundry-agent-service-connector.md). Connection failures and
+timeouts use the existing retry budget; exhausted request failures also produce
+a warning. Authentication errors while acquiring the Entra ID token still fail
+deployment. This check creates no extra agents and does not require Copilot Studio.
 
 Operations retry for up to five minutes by default, including role-assignment
 propagation and file ingestion. Exhausted retries name the failing agent and
