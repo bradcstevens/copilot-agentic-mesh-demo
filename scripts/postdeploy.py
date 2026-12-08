@@ -305,7 +305,9 @@ def create_foundry_version(project, endpoint, agent, model, store, timeout):
             raise CLEANUP.PrivateFailure("foundry-version-rejected") from None
         except (ServiceRequestError, ServiceResponseError):
             raise RuntimeError("foundry-version-transient") from None
-        except AzureError:
+        except CLEANUP.PrivateFailure:
+            raise
+        except Exception:
             raise CLEANUP.PrivateFailure("foundry-version-rejected") from None
 
     return retry_operation(f"{agent['display_name']} create version", attempt, timeout)
