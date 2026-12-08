@@ -334,9 +334,11 @@ def run_fixtures(scratch, corpora):
                     inputs.mkdir()
                     workflows = repository / ".github/workflows"
                     shutil.rmtree(workflows, ignore_errors=True)
+                    workflows.mkdir()
                     write_files(repository, case["files"])
                     write_files(repository, fixture_registry(case, corpus))
-                    command(["git", "add", "--all", ".github", "scripts"], repository)
+                    command(["git", "add", "--all", "--", ".github/workflows",
+                             WORKFLOW_REGISTRY, "scripts"], repository)
                     write_files(repository, case.get("working_files", {}))
                     command(
                         [sys.executable, ".github/scripts/check-repo.py"], repository,
