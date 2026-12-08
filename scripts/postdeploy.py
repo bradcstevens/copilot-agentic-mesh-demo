@@ -5,7 +5,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import time
@@ -210,21 +209,6 @@ def enable_activity(project, credential, endpoint, agent):
     print(f"{agent['display_name']}: Activity readback {json.dumps(config)}", flush=True)
 
 
-def workspace_identity_conflict(error):
-    detail = getattr(error, "error", None)
-    message = getattr(detail, "message", None)
-    return (
-        getattr(error, "status_code", None) == 409
-        and getattr(detail, "code", None) == "conflict"
-        and isinstance(message, str)
-        and re.fullmatch(
-            r"The project workspace identity changed during version creation\. "
-            r"Read the current agent and retry\.(?: \[Request ID: [0-9a-f]{32}\])?",
-            message,
-        ) is not None
-    )
-
-
 def foundry_request_options(deadline):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
@@ -245,7 +229,7 @@ def recover_stale_agent(project, endpoint, agent_name, create, deadline):
         try:
             return create(**foundry_request_options(deadline))
         except HttpResponseError as error:
-            if not workspace_identity_conflict(error):
+            if not CLEANUP.workspace_identity_conflict(error):
                 raise CLEANUP.PrivateFailure("foundry-refresh-rejected") from None
         print("Foundry version recovery: refresh conflict persisted; verifying stale ownership", flush=True)
     except CLEANUP.PrivateFailure:
@@ -273,22 +257,8 @@ def recover_stale_agent(project, endpoint, agent_name, create, deadline):
         created = datetime.fromisoformat(matches[0]["systemData"]["createdAt"].replace("Z", "+00:00"))
         if created.utcoffset() is None:
             raise ValueError
-        pages = project.agents.list_versions(
-            agent_name=agent_name, include_drafts=True, limit=100,
-            **foundry_request_options(deadline),
-        ).by_page()
-        versions = list(next(pages))
-        if not versions or pages.continuation_token:
-            raise ValueError
-        keys = set()
-        for version in versions:
-            foundry_request_options(deadline)
-            if (version.name != agent_name or version.object != "agent.version"
-                    or not version.id or version.id in keys
-                    or not isinstance(version.created_at, datetime)
-                    or version.created_at.utcoffset() is None or version.created_at >= created):
-                raise ValueError
-            keys.add(version.id)
+        versions = calls.agent_versions(endpoint, agent_name)
+        keys = CLEANUP.stale_version_ids(versions, created)
         latest = current.versions.latest
         if latest.id not in keys:
             raise ValueError
@@ -327,7 +297,7 @@ def create_foundry_version(project, endpoint, agent, model, store, timeout):
         try:
             return create(**foundry_request_options(deadline))
         except HttpResponseError as error:
-            if workspace_identity_conflict(error):
+            if CLEANUP.workspace_identity_conflict(error):
                 print("Foundry version recovery: refreshing current agent once", flush=True)
                 return recover_stale_agent(project, endpoint, agent["name"], create, deadline)
             if error.status_code in {408, 429, 500, 502, 503, 504}:

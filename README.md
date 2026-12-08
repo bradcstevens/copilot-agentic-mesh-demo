@@ -343,5 +343,5 @@ through Foundry before running `azd down --force --purge`. It reuses CI's scoped
 Foundry cleanup, not its directory-object cleanup. A failed Foundry attempt does
 not prevent Azure destruction, but the command still fails so that incomplete
 cleanup remains visible. An ownership failure stops before any deletion.
-Do not substitute bare `azd down`: deleting or purging the account alone has
-left retained agents that prevented a later deployment of the same environment.
+Do not substitute bare `azd down`: it omits Foundry-first cleanup. Same-name
+redeployment has encountered retained-agent conflicts after account purge.

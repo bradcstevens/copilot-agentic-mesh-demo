@@ -890,7 +890,10 @@ creation once. If that same conflict persists, it requires:
   project, using the same scoped Azure discovery as CI cleanup.
 - A timezone-aware project creation timestamp and a complete, nonempty inventory
   of at most 100 agent versions, including drafts, all strictly older than that
-  timestamp. Missing fields or another page are not evidence of staleness.
+  timestamp. The raw page must explicitly report `has_more: false`; an SDK
+  continuation token does not establish completeness. The entire timestamp
+  second must predate project creation. Missing fields, unknown fields or another
+  page are not evidence of staleness.
 - An unchanged agent and latest version on an immediate final read.
 
 Only then does it delete that one whole stale agent and recreate its version once.
@@ -1116,9 +1119,11 @@ purge and capacity planning are separate from routine soft deletion.
 
 ### Selection, ordering and bounded failure
 
-The implementation belongs in `scripts/ci-cleanup.py`, not the postdeploy hook:
+Routine CI directory-identity cleanup belongs in `scripts/ci-cleanup.py`, not the postdeploy hook:
 it must cover deployment failure before either agent is configured, cancellation,
 cleanup-only retries, earlier attempts, and `--before-deploy`.
+The bounded stale Foundry-agent recovery above is separate: it uses the shared
+ownership boundary but never performs directory-identity cleanup.
 
 1. Make one best-effort, strictly bounded Foundry agent-deletion attempt before
    `azd down`, using only the verified run-owned project's agents. Failure,

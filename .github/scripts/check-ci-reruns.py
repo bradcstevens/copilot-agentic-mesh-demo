@@ -1814,6 +1814,74 @@ def check_io_frontdoors():
     print("PASS: all OS process families, subprocess relatives, socket I/O and ctypes loading are denied.")
 
 
+def check_foundry_recovery_filters():
+    message = (
+        "The project workspace identity changed during version creation. "
+        "Read the current agent and retry."
+    )
+    for status, code, text, accepted in (
+        (409, "conflict", message, True),
+        (409, "conflict", message + " [Request ID: " + "0" * 32 + "]", True),
+        (403, "conflict", message, False),
+        (409, "future-conflict", message, False),
+        (409, "conflict", message + " future detail", False),
+        (409, "conflict", "private-response", False),
+        (409, "conflict", None, False),
+    ):
+        error = types.SimpleNamespace(
+            status_code=status, error=types.SimpleNamespace(code=code, message=text),
+        )
+        assert CLEANUP.workspace_identity_conflict(error) is accepted
+    assert not CLEANUP.workspace_identity_conflict(types.SimpleNamespace())
+    version = {
+        "object": "agent.version", "id": "synthetic-version", "name": "customer-care-agent",
+        "version": "1", "created_at": 50, "definition": {}, "metadata": {}, "draft": True,
+    }
+    original = {
+        "object": "list", "data": [version], "has_more": False,
+        "first_id": version["id"], "last_id": version["id"],
+    }
+    cases = [("complete page with last cursor", deepcopy(original), True)]
+    for label, change in (
+        ("another page", {"has_more": True}), ("future page", {"future": "private-response"}),
+        ("empty page", {"data": []}), ("wrong bounds", {"last_id": "unlisted"}),
+    ):
+        cases.append((label, {**deepcopy(original), **change}, False))
+    for label, change in (
+        ("future version", {"future": "private-response"}), ("current version", {"created_at": 100}),
+        ("overlapping second", {"created_at": 99.5}), ("boolean timestamp", {"created_at": False}),
+        ("unknown timestamp", {"created_at": "future"}), ("foreign agent", {"name": "other-agent"}),
+    ):
+        page = deepcopy(original)
+        page["data"][0].update(change)
+        cases.append((label, page, False))
+    page = deepcopy(original)
+    del page["data"][0]["created_at"]
+    cases.append(("missing timestamp", page, False))
+    for label, page, accepted in cases:
+        def run(args, **kwargs):
+            assert args[:4] == ["az", "rest", "--method", "GET"]
+            query = CLEANUP.urllib.parse.parse_qs(
+                CLEANUP.urllib.parse.urlsplit(args[args.index("--url") + 1]).query)
+            assert query["include_drafts"] == ["true"] and query["limit"] == ["100"]
+            assert 0 < kwargs["timeout"] <= 20
+            return subprocess.CompletedProcess(args, 0, json.dumps(page), "")
+
+        with patch.object(CLEANUP.subprocess, "run", side_effect=run):
+            try:
+                versions = CLEANUP.PrivateCalls(CLEANUP.time.monotonic() + 20).agent_versions(
+                    "https://synthetic.invalid/api/projects/front-door-project", "customer-care-agent",
+                )
+                keys = CLEANUP.stale_version_ids(
+                    versions, CLEANUP.datetime.fromtimestamp(100, CLEANUP.timezone.utc),
+                )
+            except CLEANUP.PrivateFailure:
+                assert not accepted, label
+            else:
+                assert accepted and keys == {"synthetic-version"}, label
+    print("PASS: recovery filters reject unknown conflicts and incomplete/current/future version evidence.")
+
+
 def check_demo_teardown():
     environment = "synthetic-demo"
     for mode in ("success", "absent", "Foundry failure", "foreign group", "foreign deployment",
@@ -1886,6 +1954,7 @@ def main():
     check_runtime_bypasses()
     check_io_frontdoors()
     check_agent_operations()
+    check_foundry_recovery_filters()
     check_demo_teardown()
     check_discovery_shapes()
     check_discovery_mutations()

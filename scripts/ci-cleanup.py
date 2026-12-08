@@ -227,6 +227,63 @@ class PrivateCalls:
             cursors.add(cursor)
             query["after"] = cursor
 
+    def agent_versions(self, endpoint, agent_name):
+        if agent_name not in ("customer-care-agent", "supply-chain-agent"):
+            raise PrivateFailure("ownership")
+        query = urllib.parse.urlencode({"api-version": "v1", "limit": 100, "include_drafts": "true"})
+        page = self.cli([
+            "rest", "--method", "GET", "--resource", "https://ai.azure.com/",
+            "--url", endpoint + f"/agents/{agent_name}/versions?" + query,
+        ])
+        self.timeout()
+        fields(page, {"object": str, "data": list, "has_more": bool},
+               {"first_id": (str, type(None)), "last_id": (str, type(None))})
+        if page["object"] != "list" or page["has_more"] or not 0 < len(page["data"]) <= 100:
+            raise PrivateFailure("schema")
+        keys = set()
+        for version in page["data"]:
+            fields(version, {"object": str, "id": str, "name": str, "version": str,
+                             "created_at": (int, float), "definition": dict, "metadata": dict},
+                   {"description": (str, type(None)), "draft": bool, "status": (str, type(None)),
+                    "instance_identity": (dict, type(None)), "blueprint": (dict, type(None)),
+                    "blueprint_reference": (dict, type(None)), "agent_guid": (str, type(None))})
+            if (version["object"] != "agent.version" or version["name"] != agent_name
+                    or not version["id"].strip() or version["id"] in keys
+                    or not re.fullmatch(r"[1-9][0-9]*", version["version"])
+                    or type(version["created_at"]) not in (int, float)):
+                raise PrivateFailure("schema")
+            keys.add(version["id"])
+        if (page.get("first_id") != page["data"][0]["id"]
+                or page.get("last_id") != page["data"][-1]["id"]):
+            raise PrivateFailure("schema")
+        return page["data"]
+
+
+def workspace_identity_conflict(error):
+    try:
+        status, code, message = error.status_code, error.error.code, error.error.message
+    except AttributeError:
+        return False
+    return (
+        status == 409 and code == "conflict" and isinstance(message, str)
+        and re.fullmatch(
+            r"The project workspace identity changed during version creation\. "
+            r"Read the current agent and retry\.(?: \[Request ID: [0-9a-f]{32}\])?",
+            message,
+        ) is not None
+    )
+
+
+def stale_version_ids(versions, project_created):
+    if not versions or project_created.utcoffset() is None:
+        raise PrivateFailure("schema")
+    for version in versions:
+        timestamp = version["created_at"]
+        # Service timestamps have second precision; an overlapping second proves no ordering.
+        if type(timestamp) not in (int, float) or not 0 <= timestamp < timestamp + 1 <= project_created.timestamp():
+            raise PrivateFailure("schema")
+    return {version["id"] for version in versions}
+
 
 def private_report(phase, outcome, counts, category=None, started=None, operation=None):
     record = {
