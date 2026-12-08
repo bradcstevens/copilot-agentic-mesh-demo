@@ -117,6 +117,12 @@ Checks retry for about five minutes; a failure names the back end and fails
 deployment, except that a rejected Foundry Activity callback is a warning.
 Do not start Copilot Studio setup until every required check passes; the Activity
 warning does not block the connector path in ADR 0005.
+Run only one bring-up or teardown for an environment at a time. The two Foundry
+agent names are reserved for this demo within its project. Postdeploy refreshes
+once on the exact workspace-identity conflict, and replaces a retained agent only
+after verifying environment ownership and that all its versions predate the
+project. Replacement deletes that agent's old version history. Ambiguous evidence
+fails closed; see the [recovery categories](docs/ci.md#same-environment-foundry-recovery).
 If provisioning fails, run `python3.12 scripts/deploy-failures.py` before changing
 sign-in; it lists each failed resource and its error.
 If authentication fails, run `az login` again with
@@ -328,5 +334,14 @@ that stay manual are described in [docs/ci.md](docs/ci.md).
 ```sh
 az account set --subscription "<subscription-id>"
 azd env select front-door-demo
-azd down --purge
+python3.12 scripts/ci-cleanup.py --demo-environment "$(azd env get-value AZURE_ENV_NAME)"
 ```
+
+The cleanup command verifies the selected environment's resource-group ownership,
+then makes a bounded attempt to delete its Customer Care and Supply Chain agents
+through Foundry before running `azd down --force --purge`. It reuses CI's scoped
+Foundry cleanup, not its directory-object cleanup. A failed Foundry attempt does
+not prevent Azure destruction, but the command still fails so that incomplete
+cleanup remains visible. An ownership failure stops before any deletion.
+Do not substitute bare `azd down`: it omits Foundry-first cleanup. Same-name
+redeployment has encountered retained-agent conflicts after account purge.

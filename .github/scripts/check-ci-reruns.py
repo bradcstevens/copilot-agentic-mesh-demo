@@ -404,6 +404,7 @@ class Azure:
             "id": f"/subscriptions/synthetic/resourceGroups/{group}/providers/"
                   f"Microsoft.CognitiveServices/accounts/{name}",
             "name": name, "location": "synthetic", "type": "Microsoft.CognitiveServices/accounts",
+            "tags": {"azd-env-name": environment},
         }
 
     def command(self, args, **kwargs):
@@ -433,6 +434,7 @@ class Azure:
                     return json.dumps({"value": [{
                         "id": account_id + "/projects/front-door-project",
                         "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+                        "tags": {"azd-env-name": account_id.split("/resourceGroups/")[1].split("/")[0][3:]},
                     }] if self.project_created else []})
                 assert target.path == "/api/projects/front-door-project/agents"
                 if self.agent_read_error:
@@ -1482,7 +1484,8 @@ def check_discovery_shapes(case=None):
     examples = Azure()
     account = examples.account("ci-123-run")
     project = {"id": account["id"] + "/projects/front-door-project",
-               "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects"}
+               "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+               "tags": {"azd-env-name": "ci-123-run"}}
     good = {"accounts": {"value": [account]}, "projects": {"value": [project]},
             "agents": agent_page(["customer-care-agent", "supply-chain-agent"])}
     cases = []
@@ -1523,6 +1526,14 @@ def check_discovery_shapes(case=None):
                 ("duplicate names", agent_page(["customer-care-agent", "customer-care-agent"])),
             ))
         else:
+            for label, tags in (("missing ownership", None), ("foreign ownership", {
+                    "azd-env-name": "ci-1234-run"})):
+                item = deepcopy(page[key][0])
+                if tags is None:
+                    item.pop("tags")
+                else:
+                    item["tags"] = tags
+                cases.append((kind, label, [{**page, key: [item]}], True))
             cases.extend((kind, label, [body], True) for label, body in (
                 ("wrong continuation", {**empty, "nextLink": False}),
                 ("foreign continuation", {**empty, "nextLink": "https://example.invalid/elsewhere"}),
@@ -1803,11 +1814,148 @@ def check_io_frontdoors():
     print("PASS: all OS process families, subprocess relatives, socket I/O and ctypes loading are denied.")
 
 
+def check_foundry_recovery_filters():
+    message = (
+        "The project workspace identity changed during version creation. "
+        "Read the current agent and retry."
+    )
+    for status, code, text, accepted in (
+        (409, "conflict", message, True),
+        (409, "conflict", message + " [Request ID: " + "0" * 32 + "]", True),
+        (403, "conflict", message, False),
+        (409, "future-conflict", message, False),
+        (409, "conflict", message + " future detail", False),
+        (409, "conflict", "private-response", False),
+        (409, "conflict", None, False),
+    ):
+        error = types.SimpleNamespace(
+            status_code=status, error=types.SimpleNamespace(code=code, message=text),
+        )
+        assert CLEANUP.workspace_identity_conflict(error) is accepted
+    assert not CLEANUP.workspace_identity_conflict(types.SimpleNamespace())
+    version = {
+        "object": "agent.version", "id": "synthetic-version", "name": "customer-care-agent",
+        "version": "1", "created_at": 50, "definition": {}, "metadata": {}, "draft": True,
+    }
+    original = {
+        "object": "list", "data": [version], "has_more": False,
+        "first_id": version["id"], "last_id": version["id"],
+    }
+    cases = [("complete page with last cursor", deepcopy(original), True)]
+    for label, change in (
+        ("another page", {"has_more": True}), ("future page", {"future": "private-response"}),
+        ("empty page", {"data": []}), ("wrong bounds", {"last_id": "unlisted"}),
+    ):
+        cases.append((label, {**deepcopy(original), **change}, False))
+    for label, change in (
+        ("future version", {"future": "private-response"}), ("current version", {"created_at": 100}),
+        ("overlapping second", {"created_at": 99.5}), ("boolean timestamp", {"created_at": False}),
+        ("unknown timestamp", {"created_at": "future"}), ("foreign agent", {"name": "other-agent"}),
+    ):
+        page = deepcopy(original)
+        page["data"][0].update(change)
+        cases.append((label, page, False))
+    page = deepcopy(original)
+    del page["data"][0]["created_at"]
+    cases.append(("missing timestamp", page, False))
+    for label, page, accepted in cases:
+        def run(args, **kwargs):
+            assert args[:4] == ["az", "rest", "--method", "GET"]
+            query = CLEANUP.urllib.parse.parse_qs(
+                CLEANUP.urllib.parse.urlsplit(args[args.index("--url") + 1]).query)
+            assert query["include_drafts"] == ["true"] and query["limit"] == ["100"]
+            assert 0 < kwargs["timeout"] <= 20
+            return subprocess.CompletedProcess(args, 0, json.dumps(page), "")
+
+        with patch.object(CLEANUP.subprocess, "run", side_effect=run):
+            try:
+                versions = CLEANUP.PrivateCalls(CLEANUP.time.monotonic() + 20).agent_versions(
+                    "https://synthetic.invalid/api/projects/front-door-project", "customer-care-agent",
+                )
+                keys = CLEANUP.stale_version_ids(
+                    versions, CLEANUP.datetime.fromtimestamp(100, CLEANUP.timezone.utc),
+                )
+            except CLEANUP.PrivateFailure:
+                assert not accepted, label
+            else:
+                assert accepted and keys == {"synthetic-version"}, label
+    print("PASS: recovery filters reject unknown conflicts and incomplete/current/future version evidence.")
+
+
+def check_demo_teardown():
+    environment = "synthetic-demo"
+    for mode in ("success", "absent", "Foundry failure", "foreign group", "foreign deployment",
+                 "foreign pending deployment"):
+        events = []
+
+        def run(args, **kwargs):
+            assert 0 < kwargs["timeout"] <= 3300
+            if args[:4] == ["azd", "env", "get-values", "-e"]:
+                value = {"AZURE_ENV_NAME": environment, "AZURE_RESOURCE_GROUP": f"rg-{environment}",
+                         "AZURE_SUBSCRIPTION_ID": "synthetic"}
+                if mode == "absent":
+                    del value["AZURE_RESOURCE_GROUP"]
+            elif args[:2] == ["azd", "down"]:
+                assert args == ["azd", "down", "--force", "--purge", "-e", environment]
+                events.append("azure")
+                return subprocess.CompletedProcess(args, 0, "private-response", "")
+            elif args[1:3] == ["group", "exists"]:
+                value = mode != "absent"
+            elif args[1:3] == ["group", "show"]:
+                value = {"tags": {"azd-env-name": "other" if mode == "foreign group" else environment}}
+            elif args[1:4] == ["deployment", "sub", "list"]:
+                foreign = mode in {"foreign deployment", "foreign pending deployment"}
+                value = [] if mode == "absent" else [{
+                    "name": environment + ("-other" if foreign else "-1"),
+                    "tags": {"azd-env-name": "other" if foreign else environment},
+                    "properties": {"provisioningState": (
+                        "Running" if mode == "foreign pending deployment" else "Succeeded")},
+                }]
+            else:
+                assert args[:2] == ["az", "rest"] and "graph.microsoft.com" not in repr(args)
+                target = CLEANUP.urllib.parse.urlsplit(args[args.index("--url") + 1])
+                account = Azure().account(environment)
+                if target.path.endswith("/accounts"):
+                    value = {"value": [account]}
+                elif target.path.endswith("/projects"):
+                    value = {"value": [{
+                        "id": account["id"] + "/projects/front-door-project",
+                        "name": "front-door-project", "type": "Microsoft.CognitiveServices/accounts/projects",
+                        "tags": {"azd-env-name": environment},
+                    }]}
+                elif args[args.index("--method") + 1] == "GET":
+                    value = agent_page(["customer-care-agent", "supply-chain-agent"])
+                else:
+                    events.append("foundry")
+                    if mode == "Foundry failure":
+                        return subprocess.CompletedProcess(args, 1, "", "private-response")
+                    value = {}
+            return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+
+        output = io.StringIO()
+        with patch.object(CLEANUP.subprocess, "run", side_effect=run), redirect_stdout(output):
+            try:
+                CLEANUP.cleanup_demo(environment)
+            except CLEANUP.PrivateFailure as error:
+                assert mode not in {"success", "absent"}
+                assert error.category == (
+                    "demo-teardown-foundry-incomplete" if mode == "Foundry failure"
+                    else "demo-teardown-ownership-unverified")
+            else:
+                assert mode in {"success", "absent"}
+        assert events == (["foundry", "foundry", "azure"]
+                          if mode in {"success", "Foundry failure"} else ["azure"] if mode == "absent" else [])
+        assert "private-response" not in output.getvalue()
+    print("PASS: demo teardown reuses scoped Foundry deletion; failures cannot skip Azure destruction.")
+
+
 def main():
     check_runner_boundary()
     check_runtime_bypasses()
     check_io_frontdoors()
     check_agent_operations()
+    check_foundry_recovery_filters()
+    check_demo_teardown()
     check_discovery_shapes()
     check_discovery_mutations()
     check_streamed_graph()
@@ -2019,7 +2167,8 @@ def directory_checks():
                     assert target.path == account["id"] + "/projects"
                     value = {"value": [{"id": account["id"] + "/projects/front-door-project",
                                         "name": "front-door-project",
-                                        "type": "Microsoft.CognitiveServices/accounts/projects"}]}
+                                        "type": "Microsoft.CognitiveServices/accounts/projects",
+                                        "tags": {"azd-env-name": "ci-123-run"}}]}
             elif args[args.index("--method") + 1] == "GET":
                 assert target.hostname.split(".")[0] == "ai-ci-123-run-synthetic"
                 assert target.path == "/api/projects/front-door-project/agents"
