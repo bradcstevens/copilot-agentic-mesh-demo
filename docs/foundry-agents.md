@@ -43,8 +43,8 @@ HTTP responses, including a 403 `Activity serviceUrl is not allowed`, produce
 a warning without retrying and do not block the connector path in
 [ADR 0005](adr/0005-foundry-agent-service-connector.md). Connection failures and
 timeouts use the existing retry budget; exhausted request failures also produce
-a warning. Authentication failures still fail deployment. This check creates no
-extra agents and does not require Copilot Studio.
+a warning. Authentication errors while acquiring the Entra ID token still fail
+deployment. This check creates no extra agents and does not require Copilot Studio.
 
 Operations retry for up to five minutes by default, including role-assignment
 propagation and file ingestion. Exhausted retries name the failing agent and
