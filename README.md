@@ -245,10 +245,11 @@ Count the required source attribution toward the three-sentence acceptance
 limit and check that no interim messages appear. Keep every eligibility condition
 and exclusion, credit request and SKU IDs, requested and added quantities, and
 delivery details. Use the third sentence when necessary rather than omit required
-facts. Every email answer must start with `Front Door:` on its own line before
-the subject and draft. The whole answer, including this required label, subject,
-draft and signature, must stay under 120 words. Check these limits on each surface
-during rehearsal; instructions alone do not guarantee compliance.
+facts. Every email answer must start with `Front Door:` as its own paragraph,
+with a blank line before the subject and draft. The whole answer, including this
+required label, subject, draft and signature, must stay under 120 words. Check
+these limits on each surface during rehearsal; instructions alone do not guarantee
+compliance.
 
 ## Before presenting: reset, rehearse, present, replay
 
