@@ -631,11 +631,10 @@ def write_setup(sections):
         "On **Review and add**, copy each display name into **Name**, and copy its "
         "description above. Preview, publish and preflight both channels again.\n"
     )
-    environment_setup = ROOT / ".azure" / os.environ["AZURE_ENV_NAME"] / "COPILOT_STUDIO_SETUP.md"
+    environment_setup = ROOT / ".azure" / os.environ["AZURE_ENV_NAME"] / "copilot-studio-setup.md"
     environment_setup.parent.mkdir(parents=True, exist_ok=True)
-    for setup in (ROOT / "COPILOT_STUDIO_SETUP.md", environment_setup):
-        setup.write_text(content, encoding="utf-8")
-        print(f"Wrote {setup.relative_to(ROOT)} before smoke tests", flush=True)
+    environment_setup.write_text(content, encoding="utf-8")
+    print("Wrote private Copilot Studio setup before smoke tests", flush=True)
 
 
 def main():

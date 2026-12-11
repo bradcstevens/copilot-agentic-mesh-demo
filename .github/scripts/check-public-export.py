@@ -108,7 +108,7 @@ SECRET = re.compile(
 )
 PRIVATE_PATH = re.compile(
     r"(?:^|/)(?:\.env(?!\.example(?:/|$))[^/]*"
-    r"|COPILOT_STUDIO_SETUP[^/]*\.md|\.azure|\.playwright-cli"
+    r"|COPILOT_STUDIO_SETUP[^/]*\.md|copilot-studio-setup\.md|\.azure|\.playwright-cli"
     r"|\.git-loopy|\.venv[^/]*|node_modules)(?:/|$)"
     r"|\.(?:log|pem|key|pfx|p12)$",
     re.IGNORECASE,

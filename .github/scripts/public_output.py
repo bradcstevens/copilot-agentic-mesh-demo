@@ -11,7 +11,7 @@ import unittest
 # New paths require review before their spelling can enter public diagnostics.
 PUBLIC_PATHS = frozenset("""
 .gitattributes .gitignore .githooks/pre-commit .git/config
-AGENTS.md CODING_STANDARDS.md GLOSSARY.md README.md azure.yaml probe.txt
+AGENTS.md GLOSSARY.md README.md azure.yaml probe.txt
 .github/fixtures/checkers/README.md
 .github/fixtures/checkers/exports.json
 .github/fixtures/checkers/private-output-workflows.json

@@ -151,8 +151,8 @@ azd hooks run postdeploy
 
 The hook uploads documents to fresh, separate vector stores, waits for ingestion,
 creates new agent versions, enables and reads back the Activity protocol, writes
-the gitignored `COPILOT_STUDIO_SETUP.md`, then runs the Activity callback check
-and all four back-end smoke checks.
+the gitignored `.azure/<AZURE_ENV_NAME>/copilot-studio-setup.md`, then runs the
+Activity callback check and all four back-end smoke checks.
 It does not delete old stores or versions.
 
 | Agent ID in Copilot Studio | Display name | File-search documents |
