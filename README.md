@@ -31,7 +31,7 @@ the platform, not the fictional businesses. The public identity is
 defined in [GLOSSARY.md](GLOSSARY.md) and [ADR 0003](docs/adr/0003-public-demo-identity.md).
 
 For contributions and private-content checks before sharing source, follow the
-[contributing workflow](docs/coding-standards.md#contributing-workflow).
+[contributing workflow](docs/publication.md#contributing-workflow).
 Use the clone URL of the repository you are reading:
 
 ```sh

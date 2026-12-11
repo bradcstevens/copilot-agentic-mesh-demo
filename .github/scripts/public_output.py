@@ -65,7 +65,7 @@ AGENTS.md GLOSSARY.md README.md azure.yaml probe.txt
 .github/workflows/power-platform-login.yml
 .github/workflows/release-acceptance.yml
 data/README.md data/catalog.md data/credit-policy.md data/houston-stock.md
-docs/ci.md docs/coding-standards.md docs/foundry-agents.md docs/roadmap.md docs/publishing.md docs/publication.md
+docs/ci.md docs/foundry-agents.md docs/roadmap.md docs/publishing.md docs/publication.md
 docs/adr/0001-one-integration-path-per-back-end.md
 docs/adr/0002-entra-id-for-every-call.md
 docs/adr/0003-public-demo-identity.md
