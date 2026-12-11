@@ -6,6 +6,10 @@ failures. Legacy lifecycle fixtures now reject raw Azure execution separately;
 their `forbidden_diagnostics` retain the original successful cleanup proof.
 The export corpus permits only the quiet uploader's explicitly named public
 action source pin in its reviewed helper, not arbitrary digest constants.
+It also tests the Monitoring Metrics Publisher role's exact reviewed Bicep
+declaration and checker constant, rejecting alternate paths, altered declarations,
+unknown roles and appended text. The public-role placeholder resolves from the
+checker's canonical constant only inside scratch inputs.
 
 Run `python3.12 .github/scripts/check-checkers.py` from the repository root.
 Python's standard library and Git are the only requirements. No workflow,

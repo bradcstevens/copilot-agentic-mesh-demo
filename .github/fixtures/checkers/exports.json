@@ -1,5 +1,57 @@
 [
   {
+    "name": "public metrics publisher role permits only its reviewed declaration",
+    "checker": "export",
+    "files": {
+      "infra/monitoring.bicep": "var metricsPublisherRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '<public-metrics-publisher-role>')\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "public metrics publisher role permits its exact checker constant",
+    "checker": "export",
+    "files": {
+      ".github/scripts/check-repo.py": "PUBLIC_METRICS_PUBLISHER_ROLE = \"<public-metrics-publisher-role>\"\n"
+    },
+    "exit": 0
+  },
+  {
+    "name": "public metrics publisher role rejects another path",
+    "checker": "export",
+    "files": {
+      "infra/resources.bicep": "var metricsPublisherRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '<public-metrics-publisher-role>')\n"
+    },
+    "exit": 1,
+    "diagnostic": "private GUID"
+  },
+  {
+    "name": "public metrics publisher role rejects an altered declaration",
+    "checker": "export",
+    "files": {
+      "infra/monitoring.bicep": "var unreviewedRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '<public-metrics-publisher-role>')\n"
+    },
+    "exit": 1,
+    "diagnostic": "private GUID"
+  },
+  {
+    "name": "public metrics publisher declaration rejects an unknown role",
+    "checker": "export",
+    "files": {
+      "infra/monitoring.bicep": "var metricsPublisherRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '<synthetic-guid>')\n"
+    },
+    "exit": 1,
+    "diagnostic": "private GUID"
+  },
+  {
+    "name": "public metrics publisher role rejects extra declaration text",
+    "checker": "export",
+    "files": {
+      "infra/monitoring.bicep": "var metricsPublisherRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '<public-metrics-publisher-role>') // unreviewed\n"
+    },
+    "exit": 1,
+    "diagnostic": "private GUID"
+  },
+  {
     "name": "quiet-uploader-public-source-pin",
     "checker": "export",
     "files": {

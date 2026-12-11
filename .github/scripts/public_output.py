@@ -75,6 +75,7 @@ docs/adr/0006-mask-runtime-settings-before-runner-logs.md
 docs/adr/0007-front-door-from-source.md
 docs/diagrams/architecture.drawio docs/diagrams/architecture.png
 infra/main.bicep infra/main.parameters.json infra/resources.bicep
+infra/monitoring.bicep infra/monitoring-connection.json
 scripts/ci-artifacts.py scripts/ci-capacity.py scripts/ci-cleanup.py
 scripts/ci-diagnostic-read.py scripts/ci-diagnostic-schema.py
 scripts/ci-diagnostics.py scripts/ci-front-door-snapshot.py

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -19,7 +20,7 @@ from workflow_yaml import workflow_fields
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / ".github/fixtures/checkers"
 REQUIRED_CORPORA = {
-    "exports.json": 72,
+    "exports.json": 78,
     "reusable-workflows.json": 2,
     "workflows.json": 322,
     "zero-indent-exports.json": 8,
@@ -86,6 +87,11 @@ def suites_agree():
 
 
 def expand(text):
+    if "<public-metrics-publisher-role>" in text:
+        role = runpy.run_path(str(ROOT / ".github/scripts/check-repo.py"))[
+            "PUBLIC_METRICS_PUBLISHER_ROLE"
+        ]
+        text = text.replace("<public-metrics-publisher-role>", role)
     def hygiene_value(match):
         point, form = int(match[1], 16), match[2]
         character = chr(point)

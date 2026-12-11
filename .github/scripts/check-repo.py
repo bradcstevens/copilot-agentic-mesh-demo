@@ -74,6 +74,7 @@ DEPLOYMENT_HOST = re.compile(
 )
 # Public built-in Foundry User role, not an identifier from a deployment.
 PUBLIC_FOUNDRY_USER_ROLE = "53ca6127-db72-4b80-b1b0-d745d6d5456d"
+PUBLIC_METRICS_PUBLISHER_ROLE = "3913510d-42f4-4e42-8a64-420c390055eb"
 CODE_SUFFIXES = {".py", ".bicep", ".json", ".yaml", ".yml", ".sh"}
 PACKAGE = r"[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?"
 VERSION = (
@@ -386,18 +387,38 @@ def private_findings(relative: str, line: str, allow_hosts=False):
         for match in pattern.finditer(line):
             if (
                 rule == "private GUID"
-                and match[0] == PUBLIC_FOUNDRY_USER_ROLE
                 and (
                     (
-                        relative == "infra/resources.bicep"
-                        and line == (
-                            "var foundryUserRole = subscriptionResourceId("
-                            "'Microsoft.Authorization/roleDefinitions', '" + match[0] + "')"
+                        match[0] == PUBLIC_FOUNDRY_USER_ROLE
+                        and (
+                            (
+                                relative == "infra/resources.bicep"
+                                and line == (
+                                    "var foundryUserRole = subscriptionResourceId("
+                                    "'Microsoft.Authorization/roleDefinitions', '" + match[0] + "')"
+                                )
+                            )
+                            or (
+                                relative == ".github/scripts/check-repo.py"
+                                and line == f'PUBLIC_FOUNDRY_USER_ROLE = "{match[0]}"'
+                            )
                         )
                     )
                     or (
-                        relative == ".github/scripts/check-repo.py"
-                        and line == f'PUBLIC_FOUNDRY_USER_ROLE = "{match[0]}"'
+                        match[0] == PUBLIC_METRICS_PUBLISHER_ROLE
+                        and (
+                            (
+                                relative == "infra/monitoring.bicep"
+                                and line == (
+                                    "var metricsPublisherRole = subscriptionResourceId("
+                                    "'Microsoft.Authorization/roleDefinitions', '" + match[0] + "')"
+                                )
+                            )
+                            or (
+                                relative == ".github/scripts/check-repo.py"
+                                and line == f'PUBLIC_METRICS_PUBLISHER_ROLE = "{match[0]}"'
+                            )
+                        )
                     )
                 )
             ):

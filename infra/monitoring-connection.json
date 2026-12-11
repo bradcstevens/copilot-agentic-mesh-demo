@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "foundryAccountName": {"type": "string"},
+    "foundryProjectName": {"type": "string"},
+    "applicationInsightsResourceId": {"type": "string"},
+    "applicationInsightsConnectionString": {"type": "secureString"}
+  },
+  "resources": [
+    {
+      "type": "Microsoft.CognitiveServices/accounts/projects/connections",
+      "apiVersion": "2025-06-01",
+      "name": "[format('{0}/{1}/application-insights', parameters('foundryAccountName'), parameters('foundryProjectName'))]",
+      "properties": {
+        "category": "AppInsights",
+        "authType": "ProjectManagedIdentity",
+        "target": "[parameters('applicationInsightsResourceId')]",
+        "metadata": {
+          "ApiType": "Azure",
+          "ResourceId": "[parameters('applicationInsightsResourceId')]",
+          "ApplicationInsightsConnectionString": "[parameters('applicationInsightsConnectionString')]"
+        }
+      }
+    }
+  ]
+}

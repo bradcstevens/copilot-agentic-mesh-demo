@@ -7,6 +7,7 @@ param principalId string
 param principalType string
 param demoUserPrincipalId string
 param modelCapacity int
+param enableFoundryMonitoring bool = false
 
 var suffix = uniqueString(subscription().id, resourceGroup().id)
 
@@ -104,6 +105,18 @@ resource demoUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!em
     roleDefinitionId: foundryUserRole
     principalId: demoUserPrincipalId
     principalType: 'User'
+  }
+}
+
+module monitoring './monitoring.bicep' = if (enableFoundryMonitoring) {
+  name: 'foundry-monitoring'
+  params: {
+    environmentName: environmentName
+    location: location
+    tags: tags
+    foundryAccountName: foundry.name
+    foundryProjectName: project.name
+    workspaceName: workspace.name
   }
 }
 

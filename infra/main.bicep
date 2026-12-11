@@ -8,6 +8,8 @@ param principalId string
 @allowed(['User', 'ServicePrincipal'])
 param principalType string = 'User'
 param demoUserPrincipalId string = ''
+@description('Opt in to project-wide Foundry trace collection in Application Insights.')
+param enableFoundryMonitoring bool = false
 @minValue(1)
 param modelCapacity int = 100
 
@@ -34,6 +36,7 @@ module resources './resources.bicep' = {
     principalId: principalId
     principalType: principalType
     demoUserPrincipalId: demoUserPrincipalId
+    enableFoundryMonitoring: enableFoundryMonitoring
     modelCapacity: modelCapacity
   }
 }

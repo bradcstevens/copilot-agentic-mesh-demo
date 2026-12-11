@@ -84,9 +84,10 @@ and API-key auth markers, plus workflow action pins, permission declarations,
 secret references and guarded azd cleanup. It reads
 tracked working-tree text and the index, never untracked files, except the generated,
 gitignored `COPILOT_STUDIO_SETUP.md` when present. That local setup may contain its
-own endpoints, but not private GUIDs or account addresses. The only GUID exception
-is the public built-in Foundry User role in its exact Bicep declaration and
-checker constant. Private forbidden-name material is local Git configuration,
+own endpoints, but not private GUIDs or account addresses. GUID exceptions cover
+only the public built-in Foundry User and Monitoring Metrics Publisher roles
+in their exact reviewed Bicep declarations and checker constants.
+Private forbidden-name material is local Git configuration,
 never tracked; absence prints a notice and skips only that naming rule.
 Stage intended paths explicitly before checking new files. Passing the checker
 does not replace review or an independent sensitive-content scan before publication.

@@ -39,6 +39,11 @@ The capabilities below are **planned**, not implemented or accepted by this
 documentation update. They extend the same connected-agent story with
 operational visibility and control.
 
+The [Foundry runbook](foundry-agents.md#opt-in-native-monitoring) describes the
+default-off native monitoring template and its separate provider-validation and
+live-acceptance gates. Template availability alone does not establish these
+observability or traceability demonstrations.
+
 | Area | Intended demonstration |
 | --- | --- |
 | Microsoft Foundry evaluations | Evaluate agent quality against curated scenarios and inspect results beyond deployment smoke checks. |

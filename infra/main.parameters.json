@@ -9,6 +9,7 @@
     "principalId": {"value": "${AZURE_PRINCIPAL_ID}"},
     "principalType": {"value": "${AZURE_PRINCIPAL_TYPE=User}"},
     "demoUserPrincipalId": {"value": "${DEMO_USER_PRINCIPAL_ID=}"},
+    "enableFoundryMonitoring": {"value": "${ENABLE_FOUNDRY_MONITORING=false}"},
     "modelCapacity": {"value": "${AZURE_AI_MODEL_CAPACITY=100}"}
   }
 }
