@@ -8,6 +8,7 @@ venv/
 __pycache__/
 *.pyc
 COPILOT_STUDIO_SETUP*.md
+copilot-studio-setup.md
 .env*
 !.env.example
 *.log

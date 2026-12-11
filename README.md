@@ -31,7 +31,7 @@ the platform, not the fictional businesses. The public identity is
 defined in [GLOSSARY.md](GLOSSARY.md) and [ADR 0003](docs/adr/0003-public-demo-identity.md).
 
 For contributions and private-content checks before sharing source, follow the
-[contributing workflow](CODING_STANDARDS.md#contributing-workflow).
+[contributing workflow](docs/coding-standards.md#contributing-workflow).
 Use the clone URL of the repository you are reading:
 
 ```sh
@@ -107,9 +107,9 @@ configured package index. If your organization mandates a package mirror,
 configure pip for it; the hook uses the pinned versions.
 
 `azd up` configures the back ends, writes the gitignored
-**COPILOT_STUDIO_SETUP.md** before smoke tests, then
-checks each back end through its public interface.
-The same file is saved to `.azure/<AZURE_ENV_NAME>/COPILOT_STUDIO_SETUP.md` per environment, so it survives worktree removal.
+`.azure/<AZURE_ENV_NAME>/copilot-studio-setup.md` before smoke tests, then checks
+each back end through its public interface. No copy is written to the repository
+root.
 The setup file is private, generated for one environment, and must not be committed
 or shared. Its header records the azd environment and generation time; sign-in is
 described by role, without tenant, subscription or account identifiers.
@@ -195,7 +195,7 @@ The snapshot workflow never imports or publishes an agent. See
 
 Until target deployment is verified, use the manual fallback below. Allow
 **roughly 20 minutes** for the manual Copilot Studio build. Follow the
-generated **COPILOT_STUDIO_SETUP.md** for all URLs,
+generated `.azure/<AZURE_ENV_NAME>/copilot-studio-setup.md` for all URLs,
 IDs, names, descriptions, Front Door instructions, connection steps and publishing.
 Prove the Logistics agent connection first, then one Foundry connector tool,
 as soon as deployment is green.
@@ -308,7 +308,7 @@ Wait for recovery before restoring the native Activity path; the setup file's
 appendix preserves the switching-back steps.
 
 - **A2A still fails after 30 minutes:** cut prompt 4 and show the
-  Logistics agent card in a browser using its URL in `COPILOT_STUDIO_SETUP.md`.
+  Logistics agent card in a browser using its URL in the generated setup file.
 - **Foundry Activity region:** eastus2 was verified on 2026-12-04, but returned
   the same 403 on 2026-12-05. Other regions tested on 2026-12-04 (westus3, eastus,
   northcentralus and swedencentral) also returned it. Do not move regions

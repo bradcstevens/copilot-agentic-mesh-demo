@@ -16,7 +16,7 @@ from workflow_rules import workflow_findings, workflow_registry
 from public_output import finding, guarded, safe_path
 
 
-GENERATED_SETUP = "COPILOT_STUDIO_SETUP.md"
+GENERATED_SETUP = "copilot-studio-setup.md"
 GUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 PRIVATE_IDENTIFIERS = [
     (re.compile(chr(92) + f"b{GUID}" + chr(92) + "b", re.IGNORECASE), "private GUID"),
@@ -602,12 +602,17 @@ def main() -> int:
             )
         except (FileNotFoundError, IsADirectoryError):
             working[relative] = ""
-    setup = root / GENERATED_SETUP
-    if setup.is_file() and not setup.is_symlink():
-        working[GENERATED_SETUP] = setup.read_bytes().decode("utf-8", errors="replace")
-    findings += check_snapshot(
-        working, names, host_exempt_paths={GENERATED_SETUP} - paths,
-    )
+    host_exempt_paths = set()
+    runtime = root / ".azure"
+    if not runtime.is_symlink() and runtime.is_dir():
+        for environment in sorted(runtime.iterdir()):
+            setup = environment / GENERATED_SETUP
+            relative = setup.relative_to(root).as_posix()
+            if (relative not in paths and not environment.is_symlink()
+                    and not setup.is_symlink() and setup.is_file()):
+                working[relative] = setup.read_bytes().decode("utf-8", errors="replace")
+                host_exempt_paths.add(relative)
+    findings += check_snapshot(working, names, host_exempt_paths=host_exempt_paths)
     if any(index[path] != working.get(path) for path in index):
         findings += check_snapshot(index, names, source="[index] ")
     return int(bool(findings))

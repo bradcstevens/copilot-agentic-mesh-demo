@@ -1,6 +1,6 @@
 # Contributing to Agentic Mesh
 
-- Before implementation or review, read [CODING_STANDARDS.md](CODING_STANDARDS.md).
+- Before implementation or review, read [coding standards](docs/coding-standards.md).
   Use [GLOSSARY.md](GLOSSARY.md) for domain names and read the relevant decisions
   in [docs/adr/](docs/adr/). Track work in this repository's GitHub issues.
 - Before committing, stage intended paths and run

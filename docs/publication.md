@@ -8,7 +8,7 @@ placeholders instead of captured runtime values. Deployment-bound Microsoft 365
 packages stay in approved private custody; public CI publishes stage results,
 not ZIP files.
 
-Read [coding standards](../CODING_STANDARDS.md), the
+Read [coding standards](coding-standards.md), the
 [domain glossary](../GLOSSARY.md), relevant [ADRs](adr/) and the
 [CI contracts](ci.md#data-and-lifecycle-contracts) before changing these boundaries.
 Authentication uses Entra ID; CI uses OIDC without client secrets. Resource

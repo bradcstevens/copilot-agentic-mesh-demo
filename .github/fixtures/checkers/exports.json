@@ -633,6 +633,15 @@
     "diagnostic": "private or generated artifact"
   },
   {
+    "name": "renamed private generated artifact outside runtime directory",
+    "checker": "export",
+    "files": {
+      "docs/copilot-studio-setup.md": "synthetic\n"
+    },
+    "exit": 1,
+    "diagnostic": "private or generated artifact"
+  },
+  {
     "name": "credential-pattern",
     "checker": "export",
     "files": {

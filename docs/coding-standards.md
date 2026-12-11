@@ -4,14 +4,14 @@ Implementers and reviewers apply the decisions below.
 Review the judgement calls here; run `python3.12 .github/scripts/check-repo.py`
 for mechanical checks before committing. `.githooks/pre-commit` runs the same check.
 
-- Use [glossary names](GLOSSARY.md) in everything a person or the Front Door
+- Use [glossary names](../GLOSSARY.md) in everything a person or the Front Door
   sees, including prompts, tool descriptions, setup instructions and replies.
   Code identifiers keep the azd service names.
 - Never commit private identifiers. Describe tenants, subscriptions, accounts,
   environments and deployments by role, or use explicit placeholders such as
   `<tenant-id>`. The checker enforces detectable identifier and hostname patterns.
 - Review every workflow's outputs against the
-  [data and lifecycle contracts](docs/ci.md#data-and-lifecycle-contracts).
+  [data and lifecycle contracts](ci.md#data-and-lifecycle-contracts).
 - Non-Azure checks publish only fixed stage outcomes and allowlisted
   category/path/line findings. New diagnostic paths need publication review;
   other paths use a fixed redacted label. Run builds, compilation and self-tests
@@ -25,10 +25,10 @@ for mechanical checks before committing. `.githooks/pre-commit` runs the same ch
   or redact everything else whole. Never enumerate forbidden forms. Test with
   adversarial input and an unknown future form.
 - Preserve the distinct integration paths in
-  [ADR 0001](docs/adr/0001-one-integration-path-per-back-end.md);
+  [ADR 0001](adr/0001-one-integration-path-per-back-end.md);
   do not consolidate the back ends onto one path.
 - Use Entra ID only, as specified by
-  [ADR 0002](docs/adr/0002-entra-id-for-every-call.md).
+  [ADR 0002](adr/0002-entra-id-for-every-call.md).
   Review credential flow as well as the tokens the checker can detect.
 - Build endpoint URLs from the stable app FQDN, never `CONTAINER_APP_HOSTNAME`.
 - Keep replies short and readable at a glance. Each reply identifies the handling
@@ -46,11 +46,11 @@ for mechanical checks before committing. `.githooks/pre-commit` runs the same ch
 - Pin remote GitHub Actions to full commit SHAs with version comments, declare
   permissions explicitly, and permit secret access only through
   `secrets.GITHUB_TOKEN` or the explicit non-credential runtime-setting allowlist
-  in [ADR 0006](docs/adr/0006-mask-runtime-settings-before-runner-logs.md).
+  in [ADR 0006](adr/0006-mask-runtime-settings-before-runner-logs.md).
   Never use dynamic secret access or inherit secrets into a reusable workflow.
   Power Platform and Microsoft 365 commands use `scripts/ci-private-command.py`;
   Azure commands use `scripts/ci-azure-command.py` under
-  [ADR 0008](docs/adr/0008-public-ci-output-boundary.md).
+  [ADR 0008](adr/0008-public-ci-output-boundary.md).
   neither tool-output stream reaches logs or artifacts. Jobs referencing the
   runtime-setting allowlist permit only approved actions and literal wrapper
   invocations, with fixed status lines and allowlisted failure categories.
@@ -67,7 +67,7 @@ for mechanical checks before committing. `.githooks/pre-commit` runs the same ch
   Reviewers still own least-privilege permissions per job, `id-token: write` only
   where a job signs in, and no Azure-touching workflow on `pull_request`.
 - A change that adds or moves image files, or changes requirements or a Dockerfile,
-  needs a no-push image build per the [README recipe](README.md#verify-an-image-without-deploying)
+  needs a no-push image build per the [README recipe](../README.md#verify-an-image-without-deploying)
   before merge. Record the result in the PR body. Reviewers report source review
   separately from build and deployment readiness; do not call a change deployable
   without that evidence. State the cause of a build or deployment failure only
@@ -82,9 +82,10 @@ The checker covers customer naming, private identifiers and deployment hostnames
 requirement pins, Dockerfile index overrides, Dockerfile sources excluded by `.dockerignore`
 and API-key auth markers, plus workflow action pins, permission declarations,
 secret references and guarded azd cleanup. It reads
-tracked working-tree text and the index, never untracked files, except the generated,
-gitignored `COPILOT_STUDIO_SETUP.md` when present. That local setup may contain its
-own endpoints, but not private GUIDs or account addresses. GUID exceptions cover
+tracked working-tree text and the index, never untracked files, except generated,
+gitignored `.azure/<AZURE_ENV_NAME>/copilot-studio-setup.md` files when present.
+That local setup may contain its own endpoints, but not private GUIDs or account
+addresses. GUID exceptions cover
 only the public built-in Foundry User and Monitoring Metrics Publisher roles
 in their exact reviewed Bicep declarations and checker constants.
 Private forbidden-name material is local Git configuration,
@@ -175,8 +176,8 @@ branches within 1-3 days. Prefer feature flags to long-lived development branche
    consistent. Publishing a tag or release requires authorization.
 
 Git history policy does not rewrite historical wiki records or authorize a naming
-cutover; preserve operational identities under [ADR 0003](docs/adr/0003-public-demo-identity.md).
-It also does not replace [CI data/lifecycle contracts](docs/ci.md#data-and-lifecycle-contracts)
-or [release acceptance](docs/ci.md#release-acceptance): a Git tag is not Front Door
+cutover; preserve operational identities under [ADR 0003](adr/0003-public-demo-identity.md).
+It also does not replace [CI data/lifecycle contracts](ci.md#data-and-lifecycle-contracts)
+or [release acceptance](ci.md#release-acceptance): a Git tag is not Front Door
 publication or presentation acceptance. Environment changes, deployments, source
 publication and repository settings still require their existing authorizations.
